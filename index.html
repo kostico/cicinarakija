@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Čičina rakija - Domaća rakija iz srca Srema. Tradicionalna srpska rakija iz Kukujevaca.">
+    <title>Čičina Rakija | Domaća rakija iz srca Srema</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Age Verification Modal -->
+    <div id="ageModal" class="age-modal">
+        <div class="age-modal-content">
+            <div class="age-modal-icon">
+                <i class="fas fa-wine-bottle"></i>
+            </div>
+            <h2>ČIČINA RAKIJA</h2>
+            <p>Da li imate 18 ili više godina?</p>
+            <div class="age-modal-buttons">
+                <button id="ageYes" class="btn-age btn-yes">DA</button>
+                <button id="ageNo" class="btn-age btn-no">NE</button>
+            </div>
+            <p class="age-disclaimer">Molimo vas da konzumirate alkohol odgovorno</p>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-brand">ČIČINA RAKIJA</div>
+            <button class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#hero" class="nav-link">Početna</a></li>
+                <li><a href="#about" class="nav-link">O nama</a></li>
+                <li><a href="#products" class="nav-link">Proizvodi</a></li>
+                <li><a href="#gallery" class="nav-link">Galerija</a></li>
+                <li><a href="#contact" class="nav-link">Kontakt</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-background"></div>
+        <div class="hero-content">
+            <h1 class="hero-title animate-fade-in-up">ČIČINA RAKIJA</h1>
+            <p class="hero-tagline animate-fade-in-up delay-1">Domaća rakija iz srca Srema</p>
+            <div class="hero-divider animate-fade-in delay-2"></div>
+            <p class="hero-subtitle animate-fade-in-up delay-3">Tradicionalna destilacija · Kukujevci</p>
+            <a href="#products" class="btn-hero animate-fade-in-up delay-4">Otkrijte naše rakije</a>
+        </div>
+        <div class="scroll-indicator">
+            <div class="mouse">
+                <div class="wheel"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-header fade-in-section">
+                <h2 class="section-title">NAŠA PRIČA</h2>
+                <div class="section-divider"></div>
+            </div>
+            
+            <div class="about-content">
+                <div class="about-text fade-in-section">
+                    <h3>Tradicija koja traje generacijama</h3>
+                    <p>U malom mestu Kukujevci, u srcu Srema, već generacijama čuvamo tajnu izuzetne rakije. Čičina rakija nije samo piće – to je priča o porodici, tradiciji i strasti prema savršenstvu.</p>
+                    
+                    <p>Svaka kap naše rakije nosi dušu sremske zemlje. Od izbora najkvalitetnijeg voća iz naših voćnjaka, preko pažljive fermentacije, do tradicionalne destilacije u bakarnom kotlu – svaki korak je ritual koji poštujemo decenijama.</p>
+                    
+                    <div class="about-features">
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-seedling"></i>
+                            </div>
+                            <h4>Domaće voće</h4>
+                            <p>Iz naših voćnjaka u Kukujevcima</p>
+                        </div>
+                        
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-fire"></i>
+                            </div>
+                            <h4>Tradicionalna destilacija</h4>
+                            <p>Stara zanatska metoda u bakarnom kotlu</p>
+                        </div>
+                        
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-award"></i>
+                            </div>
+                            <h4>Porodična tajna</h4>
+                            <p>Recept prenet kroz generacije</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="about-image fade-in-section delay-2">
+                    <div class="image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1568213816046-0ee1c42bd559?w=800" alt="Tradicionalna destilacija">
+                        <div class="image-overlay"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="products">
+        <div class="container">
+            <div class="section-header fade-in-section">
+                <h2 class="section-title">NAŠE RAKIJE</h2>
+                <div class="section-divider"></div>
+                <p class="section-subtitle">Svaka flaša je rezultat strpljenja, znanja i ljubavi prema zanatu</p>
+            </div>
+            
+            <div class="products-grid">
+                <div class="product-card fade-in-section">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1587735243615-c03f25aaff15?w=600" alt="Šljivovica">
+                        <div class="product-badge">Najbolje prodavano</div>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-name">ŠLJIVOVICA</h3>
+                        <div class="product-divider"></div>
+                        <p class="product-description">Kraljica među rakijama. Destilisana od najfinijih sremskih šljiva, odležala u hrastovom buretu. Bogat ukus sa notama suve šljive i vanile.</p>
+                        <div class="product-details">
+                            <span><i class="fas fa-percentage"></i> 42% alk.</span>
+                            <span><i class="fas fa-flask"></i> Dvostruka destilacija</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="product-card fade-in-section delay-1">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1619546952812-07d04c87f3b7?w=600" alt="Kajsijevača">
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-name">KAJSIJEVAČA</h3>
+                        <div class="product-divider"></div>
+                        <p class="product-description">Senzualna i aromatična. Destilisana od slatkih sremskih kajsija, sa blagim i zavodljivim mirisom koji ostavlja nezaboravan utisak.</p>
+                        <div class="product-details">
+                            <span><i class="fas fa-percentage"></i> 40% alk.</span>
+                            <span><i class="fas fa-flask"></i> Tradicionalna metoda</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="product-card fade-in-section delay-2">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=600" alt="Dunjevača">
+                        <div class="product-badge premium">Premium</div>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-name">DUNJEVAČA</h3>
+                        <div class="product-divider"></div>
+                        <p class="product-description">Retka i ekskluzivna. Zlatno-žuta boja i intenzivan miris dunje čine ovu rakiju posebnom. Limitirana proizvodnja za istinske poznavaoce.</p>
+                        <div class="product-details">
+                            <span><i class="fas fa-percentage"></i> 40% alk.</span>
+                            <span><i class="fas fa-flask"></i> Limitirana serija</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery">
+        <div class="container">
+            <div class="section-header fade-in-section">
+                <h2 class="section-title">GALERIJA</h2>
+                <div class="section-divider"></div>
+                <p class="section-subtitle">Pogled u našu destileriju i voćnjake</p>
+            </div>
+            
+            <div class="gallery-grid">
+                <div class="gallery-item fade-in-section">
+                    <img src="https://images.unsplash.com/photo-1568213816046-0ee1c42bd559?w=800" alt="Destilacija">
+                    <div class="gallery-overlay">
+                        <p>Tradicionalna destilacija</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item fade-in-section delay-1">
+                    <img src="https://images.unsplash.com/photo-1589217157232-464b505b197f?w=800" alt="Voćnjak">
+                    <div class="gallery-overlay">
+                        <p>Naši voćnjaci</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item fade-in-section delay-2">
+                    <img src="https://images.unsplash.com/photo-1553361371-9b22f78e8b1d?w=800" alt="Bakarni kotao">
+                    <div class="gallery-overlay">
+                        <p>Bakarni kotao</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item fade-in-section delay-3">
+                    <img src="https://images.unsplash.com/photo-1560837616-f73af4180e3d?w=800" alt="Flaše">
+                    <div class="gallery-overlay">
+                        <p>Naši proizvodi</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item fade-in-section delay-4">
+                    <img src="https://images.unsplash.com/photo-1587735243615-c03f25aaff15?w=800" alt="Šljive">
+                    <div class="gallery-overlay">
+                        <p>Sremske šljive</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item fade-in-section delay-5">
+                    <img src="https://images.unsplash.com/photo-1598679253544-2c97992403ea?w=800" alt="Odležavanje">
+                    <div class="gallery-overlay">
+                        <p>Odležavanje u hrastovim buradima</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-header fade-in-section">
+                <h2 class="section-title">KONTAKT</h2>
+                <div class="section-divider"></div>
+            </div>
+            
+            <div class="contact-content">
+                <div class="contact-info fade-in-section">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div>
+                            <h4>Lokacija</h4>
+                            <p>Kukujevci, Srem<br>Srbija</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div>
+                            <h4>Telefon</h4>
+                            <p>+381 XX XXX XXXX</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div>
+                            <h4>Email</h4>
+                            <p>info@cicinarakija.rs</p>
+                        </div>
+                    </div>
+                    
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="contact-map fade-in-section delay-2">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2825.6256437384377!2d19.716957315674698!3d44.96238897909864!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x475cb4c3c7d8a5b9%3A0x400a14514ea8820!2sKukujevci!5e0!3m2!1sen!2srs!4v1234567890123!5m2!1sen!2srs" 
+                        width="100%" 
+                        height="100%" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>ČIČINA RAKIJA</h3>
+                    <p>Domaća rakija iz srca Srema</p>
+                </div>
+                <div class="footer-text">
+                    <p>&copy; 2024 Čičina Rakija. Sva prava zadržana.</p>
+                    <p class="footer-warning">Konzumiranje alkohola može štetiti vašem zdravlju. Prodaja maloletnim licima ispod 18 godina je zabranjena.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>
