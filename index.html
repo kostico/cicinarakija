@@ -3,321 +3,550 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Čičina rakija - Domaća rakija iz srca Srema. Tradicionalna srpska rakija iz Kukujevaca.">
+    <meta name="description" content="Čičina rakija – Domaća rakija iz srca Srema. Tradicionalna srpska rakija iz Kukujevaca.">
     <title>Čičina Rakija | Domaća rakija iz srca Srema</title>
-    
-    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-    
-    <!-- Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Oswald:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <!-- CSS -->
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- Age Verification Modal -->
-    <div id="ageModal" class="age-modal">
-        <div class="age-modal-content">
-            <div class="age-modal-icon">
-                <i class="fas fa-wine-bottle"></i>
-            </div>
-            <h2>ČIČINA RAKIJA</h2>
-            <p>Da li imate 18 ili više godina?</p>
-            <div class="age-modal-buttons">
-                <button id="ageYes" class="btn-age btn-yes">DA</button>
-                <button id="ageNo" class="btn-age btn-no">NE</button>
-            </div>
-            <p class="age-disclaimer">Molimo vas da konzumirate alkohol odgovorno</p>
+<!-- CUSTOM CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-follower" id="cursorFollower"></div>
+
+<!-- PAGE LOADER -->
+<div class="loader" id="loader">
+    <div class="loader-inner">
+        <div class="loader-brand">ČIČINA RAKIJA</div>
+        <div class="loader-bar"><div class="loader-fill" id="loaderFill"></div></div>
+        <div class="loader-sub">Učitavanje...</div>
+    </div>
+</div>
+
+<!-- AGE GATE -->
+<div class="age-gate" id="ageGate">
+    <div class="age-box">
+        <div class="age-icon"><i class="fas fa-wine-bottle"></i></div>
+        <h2 class="age-title">ČIČINA RAKIJA</h2>
+        <p class="age-location">Kukujevci · Srem · Srbija</p>
+        <div class="age-divider"></div>
+        <p class="age-question">Da li imate 18 ili više godina?</p>
+        <div class="age-btns">
+            <button class="age-btn age-yes" id="ageYes">
+                <span class="btn-text">Da, imam</span>
+                <span class="btn-fill"></span>
+            </button>
+            <button class="age-btn age-no" id="ageNo">
+                <span class="btn-text">Ne</span>
+                <span class="btn-fill"></span>
+            </button>
+        </div>
+        <p class="age-disclaimer">Molimo konzumirajte alkohol odgovorno.<br>Prodaja maloletnicima je strogo zabranjena.</p>
+    </div>
+</div>
+
+<!-- NAVIGATION -->
+<nav class="navbar" id="navbar">
+    <div class="nav-container">
+        <a href="#hero" class="nav-brand">
+            <span class="brand-icon"><i class="fas fa-wine-bottle"></i></span>
+            <span class="brand-text">ČIČINA RAKIJA</span>
+        </a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#hero"     class="nav-link">Početna</a></li>
+            <li><a href="#about"    class="nav-link">O nama</a></li>
+            <li><a href="#products" class="nav-link">Proizvodi</a></li>
+            <li><a href="#gallery"  class="nav-link">Galerija</a></li>
+            <li><a href="#contact"  class="nav-link">Kontakt</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button class="cart-btn" id="cartToggle" aria-label="Korpa">
+                <i class="fas fa-shopping-bag"></i>
+                <span class="cart-label">Korpa</span>
+                <span class="cart-count" id="cartCount">0</span>
+            </button>
+            <button class="hamburger" id="hamburger" aria-label="Meni">
+                <span></span><span></span><span></span>
+            </button>
         </div>
     </div>
+    <div class="nav-progress" id="navProgress"></div>
+</nav>
 
-    <!-- Navigation -->
-    <nav class="navbar" id="navbar">
-        <div class="container">
-            <div class="nav-brand">ČIČINA RAKIJA</div>
-            <button class="nav-toggle" id="navToggle">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-            <ul class="nav-menu" id="navMenu">
-                <li><a href="#hero" class="nav-link">Početna</a></li>
-                <li><a href="#about" class="nav-link">O nama</a></li>
-                <li><a href="#products" class="nav-link">Proizvodi</a></li>
-                <li><a href="#gallery" class="nav-link">Galerija</a></li>
-                <li><a href="#contact" class="nav-link">Kontakt</a></li>
-            </ul>
+<!-- HERO -->
+<section id="hero" class="hero">
+    <div class="hero-bg" id="heroBg"></div>
+    <div class="hero-grain"></div>
+    <div class="hero-vignette"></div>
+    <div class="hero-content">
+        <div class="hero-eyebrow reveal-hero" data-delay="0">
+            <span class="eyebrow-line"></span>
+            Tradicija od generacije do generacije
+            <span class="eyebrow-line"></span>
         </div>
-    </nav>
+        <h1 class="hero-title reveal-hero" data-delay="200">
+            <span class="title-line">ČIČINA</span>
+            <span class="title-line title-italic">Rakija</span>
+        </h1>
+        <div class="hero-ornament reveal-hero" data-delay="400">
+            <span class="orn-line"></span>
+            <i class="fas fa-circle orn-dot"></i>
+            <span class="orn-line"></span>
+        </div>
+        <p class="hero-sub reveal-hero" data-delay="550">Domaća rakija · Kukujevci · Srem</p>
+        <div class="hero-actions reveal-hero" data-delay="700">
+            <a href="#products" class="btn-primary">
+                <span>Naruči rakiju</span>
+                <i class="fas fa-arrow-right"></i>
+            </a>
+            <a href="#about" class="btn-ghost"><span>Naša priča</span></a>
+        </div>
+    </div>
+    <div class="hero-scroll-hint" id="scrollHint">
+        <div class="scroll-line"></div>
+        <span>Skroluj</span>
+    </div>
+    <div class="hero-badge badge-left reveal-hero" data-delay="900">
+        <div class="badge-num">20+</div>
+        <div class="badge-txt">Godina<br>tradicije</div>
+    </div>
+    <div class="hero-badge badge-right reveal-hero" data-delay="1000">
+        <div class="badge-num">100%</div>
+        <div class="badge-txt">Domaće<br>voće</div>
+    </div>
+</section>
 
-    <!-- Hero Section -->
-    <section id="hero" class="hero">
-        <div class="hero-overlay"></div>
-        <div class="hero-background"></div>
-        <div class="hero-content">
-            <h1 class="hero-title animate-fade-in-up">ČIČINA RAKIJA</h1>
-            <p class="hero-tagline animate-fade-in-up delay-1">Domaća rakija iz srca Srema</p>
-            <div class="hero-divider animate-fade-in delay-2"></div>
-            <p class="hero-subtitle animate-fade-in-up delay-3">Tradicionalna destilacija · Kukujevci</p>
-            <a href="#products" class="btn-hero animate-fade-in-up delay-4">Otkrijte naše rakije</a>
-        </div>
-        <div class="scroll-indicator">
-            <div class="mouse">
-                <div class="wheel"></div>
+<!-- MARQUEE STRIP -->
+<div class="marquee-strip">
+    <div class="marquee-track">
+        <span>Šljivovica</span><span class="m-dot">✦</span>
+        <span>Kajsijevača</span><span class="m-dot">✦</span>
+        <span>Dunjevača</span><span class="m-dot">✦</span>
+        <span>Srem</span><span class="m-dot">✦</span>
+        <span>Kukujevci</span><span class="m-dot">✦</span>
+        <span>Tradicija</span><span class="m-dot">✦</span>
+        <span>Bakarni kotao</span><span class="m-dot">✦</span>
+        <span>Domaće voće</span><span class="m-dot">✦</span>
+        <span>Šljivovica</span><span class="m-dot">✦</span>
+        <span>Kajsijevača</span><span class="m-dot">✦</span>
+        <span>Dunjevača</span><span class="m-dot">✦</span>
+        <span>Srem</span><span class="m-dot">✦</span>
+        <span>Kukujevci</span><span class="m-dot">✦</span>
+        <span>Tradicija</span><span class="m-dot">✦</span>
+        <span>Bakarni kotao</span><span class="m-dot">✦</span>
+        <span>Domaće voće</span><span class="m-dot">✦</span>
+    </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="about">
+    <div class="container">
+        <div class="about-grid">
+            <div class="about-visual">
+                <div class="about-img-main reveal" data-dir="left">
+                    <img src="https://images.unsplash.com/photo-1568213816046-0ee1c42bd559?w=900" alt="Tradicionalna destilacija rakije">
+                    <div class="img-label">Bakarni kotao · Kukujevci</div>
+                </div>
+                <div class="about-img-small reveal" data-dir="left" data-delay="150">
+                    <img src="https://images.unsplash.com/photo-1587735243615-c03f25aaff15?w=500" alt="Sremske šljive">
+                </div>
+                <div class="about-years-badge">
+                    <span class="yb-num">20+</span>
+                    <span class="yb-txt">godina<br>tradicije</span>
+                </div>
             </div>
-        </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="about" class="about">
-        <div class="container">
-            <div class="section-header fade-in-section">
-                <h2 class="section-title">NAŠA PRIČA</h2>
-                <div class="section-divider"></div>
-            </div>
-            
-            <div class="about-content">
-                <div class="about-text fade-in-section">
-                    <h3>Tradicija koja traje generacijama</h3>
+            <div class="about-text">
+                <div class="reveal" data-dir="right">
+                    <span class="sec-label">Ko smo mi</span>
+                    <h2 class="sec-title">Tradicija<br><em>uklesana u bakar</em></h2>
+                    <div class="sec-rule"></div>
+                </div>
+                <div class="reveal" data-dir="right" data-delay="100">
                     <p>U malom mestu Kukujevci, u srcu Srema, već generacijama čuvamo tajnu izuzetne rakije. Čičina rakija nije samo piće – to je priča o porodici, tradiciji i strasti prema savršenstvu.</p>
-                    
                     <p>Svaka kap naše rakije nosi dušu sremske zemlje. Od izbora najkvalitetnijeg voća iz naših voćnjaka, preko pažljive fermentacije, do tradicionalne destilacije u bakarnom kotlu – svaki korak je ritual koji poštujemo decenijama.</p>
-                    
-                    <div class="about-features">
-                        <div class="feature-item">
-                            <div class="feature-icon">
-                                <i class="fas fa-seedling"></i>
-                            </div>
-                            <h4>Domaće voće</h4>
-                            <p>Iz naših voćnjaka u Kukujevcima</p>
-                        </div>
-                        
-                        <div class="feature-item">
-                            <div class="feature-icon">
-                                <i class="fas fa-fire"></i>
-                            </div>
-                            <h4>Tradicionalna destilacija</h4>
-                            <p>Stara zanatska metoda u bakarnom kotlu</p>
-                        </div>
-                        
-                        <div class="feature-item">
-                            <div class="feature-icon">
-                                <i class="fas fa-award"></i>
-                            </div>
-                            <h4>Porodična tajna</h4>
-                            <p>Recept prenet kroz generacije</p>
-                        </div>
-                    </div>
                 </div>
-                
-                <div class="about-image fade-in-section delay-2">
-                    <div class="image-wrapper">
-                        <img src="https://images.unsplash.com/photo-1568213816046-0ee1c42bd559?w=800" alt="Tradicionalna destilacija">
-                        <div class="image-overlay"></div>
+                <div class="about-feats reveal" data-dir="right" data-delay="200">
+                    <div class="feat">
+                        <div class="feat-icon"><i class="fas fa-seedling"></i></div>
+                        <h4>Domaće voće</h4>
+                        <p>Naši voćnjaci u Kukujevcima</p>
+                    </div>
+                    <div class="feat">
+                        <div class="feat-icon"><i class="fas fa-fire"></i></div>
+                        <h4>Bakarna destilacija</h4>
+                        <p>Stara zanatska metoda</p>
+                    </div>
+                    <div class="feat">
+                        <div class="feat-icon"><i class="fas fa-award"></i></div>
+                        <h4>Porodična tajna</h4>
+                        <p>Recept kroz generacije</p>
                     </div>
                 </div>
             </div>
         </div>
-    </section>
+    </div>
+</section>
 
-    <!-- Products Section -->
-    <section id="products" class="products">
-        <div class="container">
-            <div class="section-header fade-in-section">
-                <h2 class="section-title">NAŠE RAKIJE</h2>
-                <div class="section-divider"></div>
-                <p class="section-subtitle">Svaka flaša je rezultat strpljenja, znanja i ljubavi prema zanatu</p>
+<!-- PRODUCTS -->
+<section id="products" class="products">
+    <div class="container">
+        <div class="sec-header reveal">
+            <span class="sec-label">Naša ponuda</span>
+            <h2 class="sec-title">Naše <em>rakije</em></h2>
+            <div class="sec-rule"></div>
+            <p class="sec-sub">Svaka flaša je rezultat strpljenja, znanja i ljubavi prema zanatu</p>
+        </div>
+        <div class="products-grid" id="productsGrid"></div>
+    </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" class="gallery">
+    <div class="container">
+        <div class="sec-header reveal">
+            <span class="sec-label">Iza scene</span>
+            <h2 class="sec-title">Galerija</h2>
+            <div class="sec-rule"></div>
+            <p class="sec-sub">Pogled u našu destileriju i voćnjake</p>
+        </div>
+    </div>
+    <div class="gallery-full">
+        <div class="gallery-item reveal" data-delay="0">
+            <img src="https://images.unsplash.com/photo-1568213816046-0ee1c42bd559?w=1200" alt="Tradicionalna destilacija" loading="lazy">
+            <div class="gallery-cap"><span>Tradicionalna destilacija</span></div>
+        </div>
+        <div class="gallery-item reveal" data-delay="80">
+            <img src="https://images.unsplash.com/photo-1589217157232-464b505b197f?w=800" alt="Voćnjaci" loading="lazy">
+            <div class="gallery-cap"><span>Naši voćnjaci</span></div>
+        </div>
+        <div class="gallery-item reveal" data-delay="160">
+            <img src="https://images.unsplash.com/photo-1553361371-9b22f78e8b1d?w=800" alt="Bakarni kotao" loading="lazy">
+            <div class="gallery-cap"><span>Bakarni kotao</span></div>
+        </div>
+        <div class="gallery-item reveal" data-delay="240">
+            <img src="https://images.unsplash.com/photo-1560837616-f73af4180e3d?w=800" alt="Flaše" loading="lazy">
+            <div class="gallery-cap"><span>Naši proizvodi</span></div>
+        </div>
+        <div class="gallery-item reveal" data-delay="320">
+            <img src="https://images.unsplash.com/photo-1587735243615-c03f25aaff15?w=800" alt="Šljive" loading="lazy">
+            <div class="gallery-cap"><span>Sremske šljive</span></div>
+        </div>
+        <div class="gallery-item reveal" data-delay="400">
+            <img src="https://images.unsplash.com/photo-1598679253544-2c97992403ea?w=800" alt="Odležavanje" loading="lazy">
+            <div class="gallery-cap"><span>Odležavanje u hrastu</span></div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+    <div class="container">
+        <div class="sec-header reveal">
+            <span class="sec-label">Stupite u kontakt</span>
+            <h2 class="sec-title">Kontakt</h2>
+            <div class="sec-rule"></div>
+        </div>
+        <div class="contact-grid">
+            <div class="contact-info">
+                <div class="contact-card reveal" data-dir="left" data-delay="0">
+                    <div class="cc-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <div><h4>Lokacija</h4><p>Kukujevci, Srem, Srbija</p></div>
+                </div>
+                <div class="contact-card reveal" data-dir="left" data-delay="80">
+                    <div class="cc-icon"><i class="fas fa-phone"></i></div>
+                    <div><h4>Telefon</h4><p>+381 XX XXX XXXX</p></div>
+                </div>
+                <div class="contact-card reveal" data-dir="left" data-delay="160">
+                    <div class="cc-icon"><i class="fas fa-envelope"></i></div>
+                    <div><h4>Email</h4><p>info@cicinarakija.rs</p></div>
+                </div>
+                <div class="contact-card reveal" data-dir="left" data-delay="240">
+                    <div class="cc-icon"><i class="fas fa-clock"></i></div>
+                    <div><h4>Radno vreme</h4><p>Pon–Sub: 09:00 – 18:00<br>Ned: po dogovoru</p></div>
+                </div>
+                <div class="socials reveal" data-delay="320">
+                    <a href="#" class="soc-link"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="soc-link"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="soc-link"><i class="fab fa-youtube"></i></a>
+                </div>
             </div>
-            
-            <div class="products-grid">
-                <div class="product-card fade-in-section">
-                    <div class="product-image">
-                        <img src="https://images.unsplash.com/photo-1587735243615-c03f25aaff15?w=600" alt="Šljivovica">
-                        <div class="product-badge">Najbolje prodavano</div>
-                    </div>
-                    <div class="product-content">
-                        <h3 class="product-name">ŠLJIVOVICA</h3>
-                        <div class="product-divider"></div>
-                        <p class="product-description">Kraljica među rakijama. Destilisana od najfinijih sremskih šljiva, odležala u hrastovom buretu. Bogat ukus sa notama suve šljive i vanile.</p>
-                        <div class="product-details">
-                            <span><i class="fas fa-percentage"></i> 42% alk.</span>
-                            <span><i class="fas fa-flask"></i> Dvostruka destilacija</span>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="product-card fade-in-section delay-1">
-                    <div class="product-image">
-                        <img src="https://images.unsplash.com/photo-1619546952812-07d04c87f3b7?w=600" alt="Kajsijevača">
-                    </div>
-                    <div class="product-content">
-                        <h3 class="product-name">KAJSIJEVAČA</h3>
-                        <div class="product-divider"></div>
-                        <p class="product-description">Senzualna i aromatična. Destilisana od slatkih sremskih kajsija, sa blagim i zavodljivim mirisom koji ostavlja nezaboravan utisak.</p>
-                        <div class="product-details">
-                            <span><i class="fas fa-percentage"></i> 40% alk.</span>
-                            <span><i class="fas fa-flask"></i> Tradicionalna metoda</span>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="product-card fade-in-section delay-2">
-                    <div class="product-image">
-                        <img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=600" alt="Dunjevača">
-                        <div class="product-badge premium">Premium</div>
-                    </div>
-                    <div class="product-content">
-                        <h3 class="product-name">DUNJEVAČA</h3>
-                        <div class="product-divider"></div>
-                        <p class="product-description">Retka i ekskluzivna. Zlatno-žuta boja i intenzivan miris dunje čine ovu rakiju posebnom. Limitirana proizvodnja za istinske poznavaoce.</p>
-                        <div class="product-details">
-                            <span><i class="fas fa-percentage"></i> 40% alk.</span>
-                            <span><i class="fas fa-flask"></i> Limitirana serija</span>
-                        </div>
-                    </div>
-                </div>
+            <div class="map-wrap reveal" data-dir="right">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2825.6256437384377!2d19.716957315674698!3d44.96238897909864!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x475cb4c3c7d8a5b9%3A0x400a14514ea8820!2sKukujevci!5e0!3m2!1sen!2srs!4v1234567890123!5m2!1sen!2srs" allowfullscreen loading="lazy" title="Kukujevci mapa"></iframe>
             </div>
         </div>
-    </section>
+    </div>
+</section>
 
-    <!-- Gallery Section -->
-    <section id="gallery" class="gallery">
-        <div class="container">
-            <div class="section-header fade-in-section">
-                <h2 class="section-title">GALERIJA</h2>
-                <div class="section-divider"></div>
-                <p class="section-subtitle">Pogled u našu destileriju i voćnjake</p>
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h3>ČIČINA RAKIJA</h3>
+                <p>Domaća rakija iz srca Srema</p>
+                <div class="socials" style="margin-top:1.2rem;">
+                    <a href="#" class="soc-link"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="soc-link"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="soc-link"><i class="fab fa-youtube"></i></a>
+                </div>
             </div>
-            
-            <div class="gallery-grid">
-                <div class="gallery-item fade-in-section">
-                    <img src="https://images.unsplash.com/photo-1568213816046-0ee1c42bd559?w=800" alt="Destilacija">
-                    <div class="gallery-overlay">
-                        <p>Tradicionalna destilacija</p>
-                    </div>
-                </div>
-                
-                <div class="gallery-item fade-in-section delay-1">
-                    <img src="https://images.unsplash.com/photo-1589217157232-464b505b197f?w=800" alt="Voćnjak">
-                    <div class="gallery-overlay">
-                        <p>Naši voćnjaci</p>
-                    </div>
-                </div>
-                
-                <div class="gallery-item fade-in-section delay-2">
-                    <img src="https://images.unsplash.com/photo-1553361371-9b22f78e8b1d?w=800" alt="Bakarni kotao">
-                    <div class="gallery-overlay">
-                        <p>Bakarni kotao</p>
-                    </div>
-                </div>
-                
-                <div class="gallery-item fade-in-section delay-3">
-                    <img src="https://images.unsplash.com/photo-1560837616-f73af4180e3d?w=800" alt="Flaše">
-                    <div class="gallery-overlay">
-                        <p>Naši proizvodi</p>
-                    </div>
-                </div>
-                
-                <div class="gallery-item fade-in-section delay-4">
-                    <img src="https://images.unsplash.com/photo-1587735243615-c03f25aaff15?w=800" alt="Šljive">
-                    <div class="gallery-overlay">
-                        <p>Sremske šljive</p>
-                    </div>
-                </div>
-                
-                <div class="gallery-item fade-in-section delay-5">
-                    <img src="https://images.unsplash.com/photo-1598679253544-2c97992403ea?w=800" alt="Odležavanje">
-                    <div class="gallery-overlay">
-                        <p>Odležavanje u hrastovim buradima</p>
-                    </div>
-                </div>
+            <div class="footer-nav">
+                <h4>Stranice</h4>
+                <ul>
+                    <li><a href="#hero">Početna</a></li>
+                    <li><a href="#about">O nama</a></li>
+                    <li><a href="#products">Proizvodi</a></li>
+                    <li><a href="#gallery">Galerija</a></li>
+                    <li><a href="#contact">Kontakt</a></li>
+                </ul>
+            </div>
+            <div class="footer-products">
+                <h4>Rakije</h4>
+                <ul>
+                    <li><a href="#products">Šljivovica</a></li>
+                    <li><a href="#products">Kajsijevača</a></li>
+                    <li><a href="#products">Dunjevača</a></li>
+                </ul>
+            </div>
+            <div class="footer-legal">
+                <p>&copy; 2024 Čičina Rakija. Sva prava zadržana.</p>
+                <p>Konzumiranje alkohola može štetiti vašem zdravlju.<br>Prodaja maloletnim licima je zabranjena.</p>
             </div>
         </div>
-    </section>
+    </div>
+</footer>
 
-    <!-- Contact Section -->
-    <section id="contact" class="contact">
-        <div class="container">
-            <div class="section-header fade-in-section">
-                <h2 class="section-title">KONTAKT</h2>
-                <div class="section-divider"></div>
+<!-- CART SIDEBAR -->
+<div class="overlay" id="cartOverlay"></div>
+<aside class="cart-sidebar" id="cartSidebar">
+    <div class="cart-head">
+        <h3>VAŠA KORPA</h3>
+        <button class="icon-btn" id="cartClose"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="cart-items" id="cartItemsEl"></div>
+    <div class="cart-foot">
+        <div class="cart-total-row">
+            <span>Ukupno</span>
+            <strong id="cartTotalEl">0 RSD</strong>
+        </div>
+        <p class="cart-note"><i class="fas fa-info-circle"></i> Dostava se obračunava pri porudžbini</p>
+        <button class="btn-checkout" id="goCheckout" disabled>
+            Nastavi na porudžbinu <i class="fas fa-arrow-right"></i>
+        </button>
+    </div>
+</aside>
+
+<!-- CHECKOUT MODAL -->
+<div class="overlay" id="checkoutOverlay"></div>
+<div class="checkout-modal" id="checkoutModal">
+    <div class="checkout-box">
+        <div class="checkout-head">
+            <h2>PORUDŽBINA</h2>
+            <button class="icon-btn" id="checkoutClose"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="checkout-body">
+            <div class="steps" id="stepsEl">
+                <div class="step active" data-step="1">
+                    <div class="step-dot"><span>1</span></div>
+                    <div class="step-label">Dostava</div>
+                </div>
+                <div class="step-connector"></div>
+                <div class="step" data-step="2">
+                    <div class="step-dot"><span>2</span></div>
+                    <div class="step-label">Adresa</div>
+                </div>
+                <div class="step-connector"></div>
+                <div class="step" data-step="3">
+                    <div class="step-dot"><span>3</span></div>
+                    <div class="step-label">Plaćanje</div>
+                </div>
+                <div class="step-connector"></div>
+                <div class="step" data-step="4">
+                    <div class="step-dot"><span>4</span></div>
+                    <div class="step-label">Pregled</div>
+                </div>
             </div>
-            
-            <div class="contact-content">
-                <div class="contact-info fade-in-section">
-                    <div class="contact-item">
-                        <div class="contact-icon">
-                            <i class="fas fa-map-marker-alt"></i>
+
+            <!-- Step 1 -->
+            <div class="form-step active" id="step1">
+                <p class="step-title">Izaberite način dostave</p>
+                <div class="delivery-opts">
+                    <label class="del-opt">
+                        <input type="radio" name="delivery" value="courier" checked>
+                        <div class="del-card">
+                            <i class="fas fa-truck"></i>
+                            <div><strong>Kurirska služba</strong><span>2–4 radna dana · 490 RSD</span></div>
+                            <div class="del-check"><i class="fas fa-check"></i></div>
                         </div>
-                        <div>
-                            <h4>Lokacija</h4>
-                            <p>Kukujevci, Srem<br>Srbija</p>
+                    </label>
+                    <label class="del-opt">
+                        <input type="radio" name="delivery" value="pickup">
+                        <div class="del-card">
+                            <i class="fas fa-store"></i>
+                            <div><strong>Lično preuzimanje</strong><span>Kukujevci · Besplatno</span></div>
+                            <div class="del-check"><i class="fas fa-check"></i></div>
                         </div>
+                    </label>
+                </div>
+                <div class="form-nav"><div></div><button class="btn-next" id="step1Next">Sledeći korak <i class="fas fa-arrow-right"></i></button></div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="form-step" id="step2">
+                <p class="step-title">Kontakt podaci</p>
+                <div class="form-row two">
+                    <div class="form-group">
+                        <label for="firstName">Ime <span class="req">*</span></label>
+                        <input type="text" id="firstName" autocomplete="given-name" placeholder="Vaše ime">
+                        <span class="field-err" id="err-firstName">Ime je obavezno</span>
                     </div>
-                    
-                    <div class="contact-item">
-                        <div class="contact-icon">
-                            <i class="fas fa-phone"></i>
-                        </div>
-                        <div>
-                            <h4>Telefon</h4>
-                            <p>+381 XX XXX XXXX</p>
-                        </div>
-                    </div>
-                    
-                    <div class="contact-item">
-                        <div class="contact-icon">
-                            <i class="fas fa-envelope"></i>
-                        </div>
-                        <div>
-                            <h4>Email</h4>
-                            <p>info@cicinarakija.rs</p>
-                        </div>
-                    </div>
-                    
-                    <div class="social-links">
-                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
-                        <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                    <div class="form-group">
+                        <label for="lastName">Prezime <span class="req">*</span></label>
+                        <input type="text" id="lastName" autocomplete="family-name" placeholder="Vaše prezime">
+                        <span class="field-err" id="err-lastName">Prezime je obavezno</span>
                     </div>
                 </div>
-                
-                <div class="contact-map fade-in-section delay-2">
-                    <iframe 
-                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2825.6256437384377!2d19.716957315674698!3d44.96238897909864!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x475cb4c3c7d8a5b9%3A0x400a14514ea8820!2sKukujevci!5e0!3m2!1sen!2srs!4v1234567890123!5m2!1sen!2srs" 
-                        width="100%" 
-                        height="100%" 
-                        style="border:0;" 
-                        allowfullscreen="" 
-                        loading="lazy">
-                    </iframe>
+                <div class="form-row two">
+                    <div class="form-group">
+                        <label for="phone">Telefon <span class="req">*</span></label>
+                        <input type="tel" id="phone" autocomplete="tel" placeholder="+381 60 000 0000">
+                        <span class="field-err" id="err-phone">Telefon je obavezan</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">E-mail <span class="req">*</span></label>
+                        <input type="email" id="email" autocomplete="email" placeholder="vas@email.rs">
+                        <span class="field-err" id="err-email">Unesite validan e-mail</span>
+                    </div>
                 </div>
+                <div class="address-section" id="addressSection">
+                    <p class="step-title" style="margin-top:1.5rem;">Adresa dostave</p>
+                    <div class="form-row one">
+                        <div class="form-group">
+                            <label for="street">Ulica i broj <span class="req">*</span></label>
+                            <input type="text" id="street" autocomplete="street-address" placeholder="Npr. Kralja Petra 15">
+                            <span class="field-err" id="err-street">Adresa je obavezna</span>
+                        </div>
+                    </div>
+                    <div class="form-row two">
+                        <div class="form-group">
+                            <label for="city">Grad <span class="req">*</span></label>
+                            <input type="text" id="city" autocomplete="address-level2" placeholder="Npr. Novi Sad">
+                            <span class="field-err" id="err-city">Grad je obavezan</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="postal">Poštanski broj <span class="req">*</span></label>
+                            <input type="text" id="postal" autocomplete="postal-code" placeholder="Npr. 21000">
+                            <span class="field-err" id="err-postal">Poštanski broj je obavezan</span>
+                        </div>
+                    </div>
+                    <div class="form-row one">
+                        <div class="form-group">
+                            <label for="note">Napomena (opciono)</label>
+                            <textarea id="note" rows="3" placeholder="Posebne instrukcije, sprat, interfon..."></textarea>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-nav">
+                    <button class="btn-prev" id="step2Prev"><i class="fas fa-arrow-left"></i> Nazad</button>
+                    <button class="btn-next" id="step2Next">Sledeći korak <i class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="form-step" id="step3">
+                <p class="step-title">Način plaćanja</p>
+                <div class="pay-opts">
+                    <label class="pay-opt">
+                        <input type="radio" name="payment" value="cod" checked>
+                        <div class="pay-card">
+                            <i class="fas fa-money-bill-wave"></i>
+                            <div><strong>Plaćanje pouzećem</strong><span>Keš pri isporuci</span></div>
+                            <div class="del-check"><i class="fas fa-check"></i></div>
+                        </div>
+                    </label>
+                    <label class="pay-opt">
+                        <input type="radio" name="payment" value="transfer">
+                        <div class="pay-card">
+                            <i class="fas fa-university"></i>
+                            <div><strong>Bankovna uplata</strong><span>Pre isporuke</span></div>
+                            <div class="del-check"><i class="fas fa-check"></i></div>
+                        </div>
+                    </label>
+                    <label class="pay-opt">
+                        <input type="radio" name="payment" value="card">
+                        <div class="pay-card">
+                            <i class="fas fa-credit-card"></i>
+                            <div><strong>Kartica</strong><span>Na licu mesta pri preuzimanju</span></div>
+                            <div class="del-check"><i class="fas fa-check"></i></div>
+                        </div>
+                    </label>
+                </div>
+                <div class="form-nav">
+                    <button class="btn-prev" id="step3Prev"><i class="fas fa-arrow-left"></i> Nazad</button>
+                    <button class="btn-next" id="step3Next">Sledeći korak <i class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="form-step" id="step4">
+                <p class="step-title">Pregled porudžbine</p>
+                <div class="order-summary">
+                    <div class="os-head">Stavke</div>
+                    <div id="summaryItems"></div>
+                    <div class="os-divider"></div>
+                    <div class="os-row"><span>Dostava</span><span id="summaryDelivery">—</span></div>
+                    <div class="os-divider"></div>
+                    <div class="os-total"><span>Ukupno za plaćanje</span><strong id="summaryTotal">—</strong></div>
+                </div>
+                <div class="order-summary" style="margin-top:1rem;">
+                    <div class="os-head">Detalji dostave</div>
+                    <div class="os-row"><span>Ime i prezime</span><span id="revName">—</span></div>
+                    <div class="os-row"><span>Telefon</span><span id="revPhone">—</span></div>
+                    <div class="os-row"><span>Adresa</span><span id="revAddr">—</span></div>
+                    <div class="os-row"><span>Dostava</span><span id="revDel">—</span></div>
+                    <div class="os-row"><span>Plaćanje</span><span id="revPay">—</span></div>
+                </div>
+                <div class="form-nav">
+                    <button class="btn-prev" id="step4Prev"><i class="fas fa-arrow-left"></i> Nazad</button>
+                    <button class="btn-submit" id="submitOrder"><i class="fas fa-check"></i> Potvrdi porudžbinu</button>
+                </div>
+            </div>
+
+            <!-- Confirmation -->
+            <div class="order-confirm" id="orderConfirm">
+                <div class="confirm-anim">
+                    <svg class="checkmark" viewBox="0 0 52 52">
+                        <circle class="checkmark-circle" cx="26" cy="26" r="25" fill="none"/>
+                        <path class="checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+                    </svg>
+                </div>
+                <h3>HVALA!</h3>
+                <p class="order-num" id="confirmNum">Broj porudžbine: #CR-000000</p>
+                <p>Vaša porudžbina je uspešno primljena. Kontaktiraćemo vas uskoro radi potvrde i dogovora oko dostave.</p>
+                <button class="btn-next" id="confirmClose">Zatvori</button>
             </div>
         </div>
-    </section>
+    </div>
+</div>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-brand">
-                    <h3>ČIČINA RAKIJA</h3>
-                    <p>Domaća rakija iz srca Srema</p>
-                </div>
-                <div class="footer-text">
-                    <p>&copy; 2024 Čičina Rakija. Sva prava zadržana.</p>
-                    <p class="footer-warning">Konzumiranje alkohola može štetiti vašem zdravlju. Prodaja maloletnim licima ispod 18 godina je zabranjena.</p>
-                </div>
-            </div>
-        </div>
-    </footer>
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+    <button class="icon-btn lightbox-close" id="lightboxClose"><i class="fas fa-times"></i></button>
+    <div class="lightbox-nav lightbox-prev" id="lightboxPrev"><i class="fas fa-chevron-left"></i></div>
+    <img class="lightbox-img" id="lightboxImg" src="" alt="">
+    <div class="lightbox-nav lightbox-next" id="lightboxNext"><i class="fas fa-chevron-right"></i></div>
+    <div class="lightbox-counter" id="lightboxCounter"></div>
+</div>
 
-    <!-- JavaScript -->
-    <script src="script.js"></script>
+<!-- Toast -->
+<div class="toast" id="toast">
+    <i class="fas fa-check-circle"></i>
+    <span id="toastMsg"></span>
+</div>
 
+<script src="script.js"></script>
 </body>
 </html>
