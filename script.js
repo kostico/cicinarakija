@@ -1,45 +1,88 @@
 /* ================================================================
-   ČIČINA RAKIJA — script.js
+   ČIČINA RAKIJA — script.js  (shared across all pages)
    ================================================================ */
-
 'use strict';
 
 /* ----------------------------------------------------------------
-   PRODUCT DATA
+   PRODUCT DATA  — slike se postavljaju kao URL
    ---------------------------------------------------------------- */
 const PRODUCTS = [
     {
-        id:      'sljivovica',
-        name:    'ŠLJIVOVICA',
-        desc:    'Kraljica među rakijama. Destilisana od najfinijih sremskih šljiva, odležala u hrastovom buretu. Bogat ukus sa notama suve šljive i vanile.',
-        img:     'https://images.unsplash.com/photo-1587735243615-c03f25aaff15?w=700',
-        alc:     '42%',
-        method:  'Dvostruka destilacija',
+        id:      'lozovaca',
+        name:    'LOZOVAČA',
+        desc:    'Čista i osvežavajuća rakija od najfinijeg sremskog grožđa. Tradicionalna metoda destilacije u bakarnom kotlu garantuje savršen ukus i aromu.',
+        img:     'lozovaca.png',
+        alc:     '19%',
+        method:  'Bakarni kotao',
         badge:   'Najprodavanije',
         premium: false,
-        prices:  { '0.5 L': 1800, '0.75 L': 2500, '1 L': 3200 }
+        prices:  { '0.5 L': 310, '1 L': 575 }
     },
     {
-        id:      'kajsijevaca',
-        name:    'KAJSIJEVAČA',
-        desc:    'Senzualna i aromatična. Destilisana od slatkih sremskih kajsija, sa blagim i zavodljivim mirisom koji ostavlja nezaboravan utisak.',
-        img:     'https://images.unsplash.com/photo-1619546952812-07d04c87f3b7?w=700',
+        id:      'sljivovica',
+        name:    'ŠLJIVOVICA',
+        desc:    'Kraljica među rakijama. Destilisana od najfinijih sremskih šljiva u bakarnom kotlu. Bogat ukus sa notama suve šljive.',
+        img:     'sljivovica.png',
+        alc:     '19%',
+        method:  'Bakarni kotao',
+        badge:   null,
+        premium: false,
+        prices:  { '0.5 L': 80, '1 L': 575 }
+    },
+    {
+        id:      'sljivovica-prepecena',
+        name:    'PREPEČENICA ŠLJIVA',
+        desc:    'Dvostruko destilisana šljivovica za one koji cene snagu i karakter. Intenzivna aroma i dugi završetak.',
+        img:     '',        /* dodajte URL slike ovde */
+        alc:     '40%+',
+        method:  'Dvostruka destilacija',
+        badge:   'Premium',
+        premium: true,
+        prices:  { '1 L': 670 }
+    },
+    {
+        id:      'travarica',
+        name:    'TRAVARICA',
+        desc:    'Aromatična rakija sa biljnim dodacima po staroj recepturi. Savršena digestivna rakija sa prepoznatljivim biljnim karakterom.',
+        img:     '',        /* dodajte URL slike ovde */
+        alc:     '40%',
+        method:  'Biljni ekstrakt',
+        badge:   null,
+        premium: false,
+        prices:  { '0.5 L': 85, '1 L': 320 }
+    },
+    {
+        id:      'lozovaca-01',
+        name:    'LOZOVAČA MINI',
+        desc:    'Ista vrhunska lozovača u manjoj flašici. Idealna kao poklon ili za kušanje.',
+        img:     '',        /* dodajte URL slike ovde */
+        alc:     '19%',
+        method:  'Bakarni kotao',
+        badge:   null,
+        premium: false,
+        prices:  { '0.1 L': 290 }
+    },
+    {
+        id:      'vodka',
+        name:    'ČIČINA VODKA',
+        desc:    'Domaća vodka vrhunskog kvaliteta. Trostruko filtrirana za kristalnu čistoću i mekan ukus.',
+        img:     '',        /* dodajte URL slike ovde */
+        alc:     '40%',
+        method:  'Trostruka filtracija',
+        badge:   null,
+        premium: false,
+        prices:  { '0.1 L': 1421, '0.5 L': 310 }
+    },
+    {
+        id:      'palinkovac',
+        name:    'PALINKOVAC',
+        desc:    'Kajsijevača iz domaćih kajsija. Senzualna aroma i mek ukus koji osvaja na prvom gutljaju.',
+        img:     '',        /* dodajte URL slike ovde */
         alc:     '40%',
         method:  'Tradicionalna metoda',
         badge:   null,
         premium: false,
-        prices:  { '0.5 L': 1900, '0.75 L': 2700, '1 L': 3400 }
-    },
-    {
-        id:      'dunjevaca',
-        name:    'DUNJEVAČA',
-        desc:    'Retka i ekskluzivna. Zlatno-žuta boja i intenzivan miris dunje čine ovu rakiju posebnom. Limitirana proizvodnja za istinske poznavaoce.',
-        img:     'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=700',
-        alc:     '40%',
-        method:  'Limitirana serija',
-        badge:   'Premium',
-        premium: true,
-        prices:  { '0.5 L': 2200, '0.75 L': 3100, '1 L': 4000 }
+        prices:  { '0.5 L': 380 }
     }
 ];
 
@@ -61,64 +104,14 @@ const qsa = sel => document.querySelectorAll(sel);
 function formatPrice(n) {
     return n.toLocaleString('sr-RS') + ' RSD';
 }
-
 function getDeliveryMethod() {
     const el = document.querySelector('input[name="delivery"]:checked');
     return el ? el.value : 'courier';
 }
-
 function getPaymentMethod() {
     const el = document.querySelector('input[name="payment"]:checked');
     return el ? el.value : 'cod';
 }
-
-/* ----------------------------------------------------------------
-   CUSTOM CURSOR
-   ---------------------------------------------------------------- */
-(function initCursor() {
-    const cursor   = $('cursor');
-    const follower = $('cursorFollower');
-    if (!cursor || !follower) return;
-
-    let fx = 0, fy = 0;
-    let cx = 0, cy = 0;
-
-    document.addEventListener('mousemove', e => {
-        cx = e.clientX;
-        cy = e.clientY;
-        cursor.style.left = cx + 'px';
-        cursor.style.top  = cy + 'px';
-    });
-
-    function animateFollower() {
-        fx += (cx - fx) * 0.12;
-        fy += (cy - fy) * 0.12;
-        follower.style.left = fx + 'px';
-        follower.style.top  = fy + 'px';
-        requestAnimationFrame(animateFollower);
-    }
-    animateFollower();
-})();
-
-/* ----------------------------------------------------------------
-   PAGE LOADER
-   ---------------------------------------------------------------- */
-(function initLoader() {
-    const loader = $('loader');
-    const fill   = $('loaderFill');
-    if (!loader) return;
-
-    let progress = 0;
-    const interval = setInterval(() => {
-        progress += Math.random() * 15 + 5;
-        if (progress >= 100) {
-            progress = 100;
-            clearInterval(interval);
-            setTimeout(() => loader.classList.add('hidden'), 300);
-        }
-        if (fill) fill.style.width = progress + '%';
-    }, 80);
-})();
 
 /* ----------------------------------------------------------------
    AGE GATE
@@ -131,16 +124,15 @@ function getPaymentMethod() {
         gate.classList.add('hidden');
         return;
     }
-
-    $('ageYes').addEventListener('click', () => {
+    const yes = $('ageYes');
+    const no  = $('ageNo');
+    if (yes) yes.addEventListener('click', () => {
         localStorage.setItem('cr_age', '1');
         gate.style.opacity = '0';
-        gate.style.transform = 'scale(1.03)';
-        gate.style.transition = 'opacity 0.7s, transform 0.7s';
-        setTimeout(() => gate.classList.add('hidden'), 700);
+        gate.style.transition = 'opacity 0.5s';
+        setTimeout(() => gate.classList.add('hidden'), 500);
     });
-
-    $('ageNo').addEventListener('click', () => {
+    if (no) no.addEventListener('click', () => {
         window.location.href = 'https://www.google.com';
     });
 })();
@@ -153,23 +145,17 @@ function getPaymentMethod() {
     const progress  = $('navProgress');
     const hamburger = $('hamburger');
     const navLinks  = $('navLinks');
-
     if (!navbar) return;
 
-    // Scroll effects
     function onScroll() {
         const scrolled = window.scrollY;
         const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-
         navbar.classList.toggle('scrolled', scrolled > 80);
-
         if (progress && maxScroll > 0) {
             progress.style.width = (scrolled / maxScroll * 100) + '%';
         }
-
         updateActiveLink();
     }
-
     window.addEventListener('scroll', onScroll, { passive: true });
 
     function updateActiveLink() {
@@ -183,14 +169,12 @@ function getPaymentMethod() {
         });
     }
 
-    // Mobile hamburger
     if (hamburger && navLinks) {
         hamburger.addEventListener('click', () => {
             hamburger.classList.toggle('open');
             navLinks.classList.toggle('open');
             document.body.style.overflow = navLinks.classList.contains('open') ? 'hidden' : '';
         });
-
         qsa('.nav-link').forEach(l => {
             l.addEventListener('click', () => {
                 hamburger.classList.remove('open');
@@ -200,7 +184,7 @@ function getPaymentMethod() {
         });
     }
 
-    // Smooth scroll
+    // Smooth scroll only for hash links on same page
     qsa('a[href^="#"]').forEach(a => {
         a.addEventListener('click', e => {
             const href = a.getAttribute('href');
@@ -216,48 +200,29 @@ function getPaymentMethod() {
 })();
 
 /* ----------------------------------------------------------------
-   HERO ANIMATIONS
+   HERO REVEAL
    ---------------------------------------------------------------- */
-(function initHero() {
+(function initHeroReveal() {
     const items = qsa('.reveal-hero');
     items.forEach(el => {
         const delay = parseInt(el.dataset.delay) || 0;
-        setTimeout(() => el.classList.add('visible'), delay + 300);
+        setTimeout(() => el.classList.add('visible'), delay + 200);
     });
-
-    // Parallax on hero background
-    const heroBg = $('heroBg');
-    if (heroBg) {
-        window.addEventListener('scroll', () => {
-            const y = window.scrollY;
-            if (y < window.innerHeight * 1.2) {
-                heroBg.style.transform = `scale(1) translateY(${y * 0.25}px)`;
-            }
-        }, { passive: true });
-    }
-
-    // Hide scroll hint after scroll
-    const scrollHint = $('scrollHint');
-    if (scrollHint) {
-        window.addEventListener('scroll', () => {
-            scrollHint.style.opacity = window.scrollY > 100 ? '0' : '1';
-        }, { passive: true, once: false });
-    }
 })();
 
 /* ----------------------------------------------------------------
    SCROLL REVEAL
    ---------------------------------------------------------------- */
 (function initReveal() {
-    const observer = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-            if (!entry.isIntersecting) return;
-            const el    = entry.target;
-            const delay = parseInt(el.dataset.delay) || 0;
-            setTimeout(() => el.classList.add('visible'), delay);
-            observer.unobserve(el);
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+            if (e.isIntersecting) {
+                const delay = parseInt(e.target.dataset.delay) || 0;
+                setTimeout(() => e.target.classList.add('visible'), delay);
+                observer.unobserve(e.target);
+            }
         });
-    }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+    }, { threshold: 0.12 });
 
     qsa('.reveal').forEach(el => observer.observe(el));
 })();
@@ -265,429 +230,343 @@ function getPaymentMethod() {
 /* ----------------------------------------------------------------
    RENDER PRODUCTS
    ---------------------------------------------------------------- */
-(function renderProducts() {
-    const grid = $('productsGrid');
+function renderProducts(containerId, filterFn) {
+    const grid = $(containerId);
     if (!grid) return;
 
-    grid.innerHTML = PRODUCTS.map((p, i) => {
-        const minPrice = Math.min(...Object.values(p.prices));
-        const sizeOptions = Object.entries(p.prices)
-            .map(([size, price]) => `<option value="${size}" data-price="${price}">${size} — ${formatPrice(price)}</option>`)
-            .join('');
+    const list = filterFn ? PRODUCTS.filter(filterFn) : PRODUCTS;
+
+    grid.innerHTML = list.map(p => {
+        const sizes = Object.keys(p.prices);
+        const firstSize = sizes[0];
+        const firstPrice = p.prices[firstSize];
+
+        const imgHtml = p.img
+            ? `<img src="${p.img}" alt="Čičina rakija ${p.name} - domaća rakija Kukujevci Srem" loading="lazy">`
+            : `<div class="product-placeholder">
+                <i class="fas fa-wine-bottle"></i>
+                <span>Slika uskoro</span>
+               </div>`;
+
+        const badgeHtml = p.badge
+            ? `<div class="product-badge ${p.premium ? 'premium-badge' : ''}">${p.badge}</div>`
+            : '';
+
+        const sizeBtns = sizes.map((s, i) =>
+            `<button class="size-btn ${i===0?'active':''}" data-size="${s}" data-price="${p.prices[s]}" data-product="${p.id}">${s}</button>`
+        ).join('');
 
         return `
-        <div class="product-card reveal" data-delay="${i * 120}">
-            <div class="prod-img">
-                <img src="${p.img}" alt="${p.name}" loading="lazy">
-                ${p.badge
-                    ? `<div class="prod-badge ${p.premium ? 'premium' : ''}">${p.badge}</div>`
-                    : ''}
+        <div class="product-card reveal" data-product-id="${p.id}">
+            <div class="product-img-wrap">
+                ${imgHtml}
+                ${badgeHtml}
             </div>
-            <div class="prod-body">
-                <h3 class="prod-name">${p.name}</h3>
-                <div class="prod-rule"></div>
-                <p class="prod-desc">${p.desc}</p>
-                <div class="prod-meta">
-                    <span class="prod-tag"><i class="fas fa-percentage"></i> ${p.alc}</span>
-                    <span class="prod-tag"><i class="fas fa-flask"></i> ${p.method}</span>
+            <div class="product-info">
+                <div class="product-name">${p.name}</div>
+                <div class="product-meta">
+                    <span class="product-alc">${p.alc} alc.</span>
+                    <span class="product-method">${p.method}</span>
                 </div>
-
-                <div class="prod-order-row">
-                    <div class="prod-price">
-                        <small>Cena od</small>
-                        ${formatPrice(minPrice)}
-                    </div>
-                    <select class="prod-size-sel" id="size-${p.id}" aria-label="Veličina">
-                        ${sizeOptions}
-                    </select>
+                <p class="product-desc">${p.desc}</p>
+                <div class="product-sizes">
+                    <span class="size-label">ODABERITE VELIČINU</span>
+                    <div class="size-opts">${sizeBtns}</div>
                 </div>
-
-                <div class="prod-add-row">
-                    <div class="qty-ctrl">
-                        <button type="button" aria-label="Umanji" onclick="changeQty('qty-${p.id}', -1)">−</button>
-                        <input type="number" id="qty-${p.id}" value="1" min="1" max="99" aria-label="Količina">
-                        <button type="button" aria-label="Povećaj" onclick="changeQty('qty-${p.id}', 1)">+</button>
+                <div class="product-footer">
+                    <div class="product-price" id="price-${p.id}">
+                        ${formatPrice(firstPrice)}
                     </div>
-                    <button class="add-to-cart-btn" onclick="addToCart('${p.id}')" type="button">
-                        <i class="fas fa-shopping-bag"></i>
-                        <span>Dodaj u korpu</span>
+                    <button class="btn-add" data-id="${p.id}" data-size="${firstSize}" data-price="${firstPrice}">
+                        <i class="fas fa-shopping-bag"></i> Dodaj
                     </button>
                 </div>
             </div>
         </div>`;
     }).join('');
 
-    // Re-observe new .reveal elements
-    const observer = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-            if (!entry.isIntersecting) return;
-            const delay = parseInt(entry.target.dataset.delay) || 0;
-            setTimeout(() => entry.target.classList.add('visible'), delay);
-            observer.unobserve(entry.target);
-        });
-    }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+    // Re-init reveal for dynamically added cards
+    qsa('.product-card.reveal').forEach(el => {
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    e.target.classList.add('visible');
+                    observer.unobserve(e.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        observer.observe(el);
+    });
 
-    qsa('#productsGrid .reveal').forEach(el => observer.observe(el));
-})();
+    // Size button clicks
+    grid.addEventListener('click', e => {
+        const sizeBtn = e.target.closest('.size-btn');
+        if (sizeBtn) {
+            const productId = sizeBtn.dataset.product;
+            const card = sizeBtn.closest('.product-card');
+            card.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+            sizeBtn.classList.add('active');
 
-/* ----------------------------------------------------------------
-   QTY CONTROL (global — called from onclick attributes)
-   ---------------------------------------------------------------- */
-window.changeQty = function(inputId, delta) {
-    const inp = $(inputId);
-    if (!inp) return;
-    inp.value = Math.max(1, parseInt(inp.value || 1) + delta);
-};
+            const price = parseInt(sizeBtn.dataset.price);
+            const size  = sizeBtn.dataset.size;
+            const priceEl = $('price-' + productId);
+            if (priceEl) priceEl.textContent = formatPrice(price);
 
-/* ----------------------------------------------------------------
-   CART — ADD
-   ---------------------------------------------------------------- */
-window.addToCart = function(productId) {
-    const p       = PRODUCTS.find(x => x.id === productId);
-    if (!p) return;
+            const addBtn = card.querySelector('.btn-add');
+            if (addBtn) {
+                addBtn.dataset.size  = size;
+                addBtn.dataset.price = price;
+            }
+            return;
+        }
 
-    const sizeEl  = $('size-' + productId);
-    const qtyEl   = $('qty-' + productId);
-    const size    = sizeEl ? sizeEl.value : Object.keys(p.prices)[0];
-    const price   = sizeEl
-        ? parseInt(sizeEl.options[sizeEl.selectedIndex].dataset.price)
-        : Object.values(p.prices)[0];
-    const qty     = Math.max(1, parseInt(qtyEl ? qtyEl.value : 1));
-    const key     = productId + '|' + size;
-
-    const existing = cart.find(c => c.key === key);
-    if (existing) {
-        existing.qty += qty;
-    } else {
-        cart.push({ key, id: productId, name: p.name, img: p.img, size, price, qty });
-    }
-
-    saveCart();
-    renderCart();
-    showToast(`${p.name} (${size}) dodato u korpu`);
-
-    // Bump cart count
-    const cnt = $('cartCount');
-    if (cnt) {
-        cnt.classList.remove('bump');
-        void cnt.offsetWidth;
-        cnt.classList.add('bump');
-    }
-};
+        const addBtn = e.target.closest('.btn-add');
+        if (addBtn) {
+            const id    = addBtn.dataset.id;
+            const size  = addBtn.dataset.size;
+            const price = parseInt(addBtn.dataset.price);
+            const prod  = PRODUCTS.find(p => p.id === id);
+            if (prod) addToCart(prod, size, price);
+        }
+    });
+}
 
 /* ----------------------------------------------------------------
-   CART — RENDER
+   CART
    ---------------------------------------------------------------- */
 function saveCart() {
     localStorage.setItem('cr_cart', JSON.stringify(cart));
 }
 
+function addToCart(product, size, price) {
+    const existing = cart.find(i => i.id === product.id && i.size === size);
+    if (existing) {
+        existing.qty++;
+    } else {
+        cart.push({ id: product.id, name: product.name, img: product.img, size, price, qty: 1 });
+    }
+    saveCart();
+    renderCart();
+    showToast(`${product.name} (${size}) dodato u korpu`);
+}
+
 function renderCart() {
-    const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
-    const count = cart.reduce((s, i) => s + i.qty, 0);
+    const el    = $('cartItemsEl');
+    const count = $('cartCount');
+    const total = $('cartTotalEl');
+    const btn   = $('goCheckout');
 
-    const countEl = $('cartCount');
-    const totalEl = $('cartTotalEl');
-    const checkoutBtn = $('goCheckout');
-    const itemsEl = $('cartItemsEl');
+    const totalQty   = cart.reduce((s, i) => s + i.qty, 0);
+    const totalPrice = cart.reduce((s, i) => s + i.price * i.qty, 0);
 
-    if (countEl) countEl.textContent = count;
-    if (totalEl) totalEl.textContent = formatPrice(total);
-    if (checkoutBtn) checkoutBtn.disabled = cart.length === 0;
+    if (count) count.textContent = totalQty;
+    if (total) total.textContent = formatPrice(totalPrice);
+    if (btn)   btn.disabled = cart.length === 0;
 
-    if (!itemsEl) return;
+    if (!el) return;
 
     if (cart.length === 0) {
-        itemsEl.innerHTML = `
-            <div class="cart-empty">
-                <i class="fas fa-wine-bottle"></i>
-                <p>Vaša korpa je prazna.<br>Izaberite rakiju iz naše ponude.</p>
-            </div>`;
+        el.innerHTML = `<div class="cart-empty"><i class="fas fa-shopping-bag"></i><p>Vaša korpa je prazna</p></div>`;
         return;
     }
 
-    itemsEl.innerHTML = cart.map(item => `
-        <div class="cart-item" id="ci-${item.key.replace('|','-')}">
-            <img class="ci-img" src="${item.img}" alt="${item.name}">
+    el.innerHTML = cart.map(item => `
+        <div class="cart-item" data-item-id="${item.id}" data-item-size="${item.size}">
+            <div class="ci-img">
+                ${item.img
+                    ? `<img src="${item.img}" alt="${item.name}">`
+                    : `<i class="fas fa-wine-bottle" style="color:rgba(196,137,42,0.3);font-size:1.8rem;"></i>`}
+            </div>
             <div class="ci-info">
                 <div class="ci-name">${item.name}</div>
                 <div class="ci-size">${item.size}</div>
-                <div class="ci-bottom">
-                    <div class="item-qty">
-                        <button type="button" onclick="cartQty('${item.key}', -1)" aria-label="Umanji">−</button>
-                        <span>${item.qty}</span>
-                        <button type="button" onclick="cartQty('${item.key}', 1)" aria-label="Povećaj">+</button>
-                    </div>
-                    <div class="ci-price">${formatPrice(item.price * item.qty)}</div>
-                    <button class="remove-btn" type="button" onclick="removeItem('${item.key}')" aria-label="Ukloni">
-                        <i class="fas fa-trash-alt"></i>
-                    </button>
+                <div class="ci-controls">
+                    <button class="ci-qty-btn ci-minus"><i class="fas fa-minus"></i></button>
+                    <span class="ci-qty">${item.qty}</span>
+                    <button class="ci-qty-btn ci-plus"><i class="fas fa-plus"></i></button>
+                    <button class="ci-remove" title="Ukloni"><i class="fas fa-trash-alt"></i></button>
                 </div>
             </div>
-        </div>
-    `).join('');
+            <div class="ci-price">${formatPrice(item.price * item.qty)}</div>
+        </div>`).join('');
+
+    el.querySelectorAll('.cart-item').forEach(row => {
+        const id   = row.dataset.itemId;
+        const size = row.dataset.itemSize;
+
+        row.querySelector('.ci-minus').addEventListener('click', () => {
+            const idx = cart.findIndex(i => i.id === id && i.size === size);
+            if (idx > -1) {
+                if (cart[idx].qty > 1) cart[idx].qty--;
+                else cart.splice(idx, 1);
+                saveCart(); renderCart();
+            }
+        });
+        row.querySelector('.ci-plus').addEventListener('click', () => {
+            const idx = cart.findIndex(i => i.id === id && i.size === size);
+            if (idx > -1) { cart[idx].qty++; saveCart(); renderCart(); }
+        });
+        row.querySelector('.ci-remove').addEventListener('click', () => {
+            const idx = cart.findIndex(i => i.id === id && i.size === size);
+            if (idx > -1) { cart.splice(idx, 1); saveCart(); renderCart(); }
+        });
+    });
 }
 
-window.cartQty = function(key, delta) {
-    const item = cart.find(c => c.key === key);
-    if (!item) return;
-    item.qty = Math.max(1, item.qty + delta);
-    saveCart();
-    renderCart();
-};
-
-window.removeItem = function(key) {
-    const el = document.getElementById('ci-' + key.replace('|', '-'));
-    if (el) {
-        el.style.transition = 'opacity 0.3s, transform 0.3s';
-        el.style.opacity = '0';
-        el.style.transform = 'translateX(30px)';
-        setTimeout(() => {
-            cart = cart.filter(c => c.key !== key);
-            saveCart();
-            renderCart();
-        }, 300);
-    } else {
-        cart = cart.filter(c => c.key !== key);
-        saveCart();
-        renderCart();
-    }
-};
-
-// Initialize cart display
-renderCart();
-
 /* ----------------------------------------------------------------
-   CART SIDEBAR — OPEN / CLOSE
+   CART SIDEBAR TOGGLE
    ---------------------------------------------------------------- */
 (function initCartSidebar() {
-    const sidebar   = $('cartSidebar');
-    const overlay   = $('cartOverlay');
-    const toggleBtn = $('cartToggle');
-    const closeBtn  = $('cartClose');
+    const sidebar  = $('cartSidebar');
+    const overlay  = $('cartOverlay');
+    const toggleBtn= $('cartToggle');
+    const closeBtn = $('cartClose');
     const checkoutBtn = $('goCheckout');
 
-    if (!sidebar) return;
-
     function openCart() {
-        sidebar.classList.add('open');
-        overlay.classList.add('open');
+        if (sidebar)  sidebar.classList.add('open');
+        if (overlay)  overlay.classList.add('active');
         document.body.style.overflow = 'hidden';
     }
-
     function closeCart() {
-        sidebar.classList.remove('open');
-        overlay.classList.remove('open');
+        if (sidebar)  sidebar.classList.remove('open');
+        if (overlay)  overlay.classList.remove('active');
         document.body.style.overflow = '';
     }
 
-    if (toggleBtn)    toggleBtn.addEventListener('click', openCart);
-    if (closeBtn)     closeBtn.addEventListener('click', closeCart);
-    if (overlay)      overlay.addEventListener('click', closeCart);
-    if (checkoutBtn)  checkoutBtn.addEventListener('click', () => { closeCart(); openCheckout(); });
+    if (toggleBtn) toggleBtn.addEventListener('click', openCart);
+    if (closeBtn)  closeBtn.addEventListener('click', closeCart);
+    if (overlay)   overlay.addEventListener('click', closeCart);
+
+    if (checkoutBtn) checkoutBtn.addEventListener('click', () => {
+        closeCart();
+        openCheckout();
+    });
+
+    renderCart();
 })();
 
 /* ----------------------------------------------------------------
-   CHECKOUT — OPEN / CLOSE / STEPS
+   CHECKOUT
    ---------------------------------------------------------------- */
 function openCheckout() {
-    const modal           = $('checkoutModal');
-    const checkoutOverlay = $('checkoutOverlay');
+    const modal   = $('checkoutModal');
+    const overlay = $('checkoutOverlay');
     if (!modal) return;
-
     checkoutStep = 1;
-    renderSteps();
-    renderStep(1);
-    $('orderConfirm').classList.remove('show');
-    $('stepsEl').style.display = '';
-
+    goStep(1);
     modal.classList.add('open');
-    checkoutOverlay.classList.add('open');
+    if (overlay) overlay.classList.add('active');
     document.body.style.overflow = 'hidden';
 }
-
 function closeCheckout() {
-    $('checkoutModal').classList.remove('open');
-    $('checkoutOverlay').classList.remove('open');
+    const modal   = $('checkoutModal');
+    const overlay = $('checkoutOverlay');
+    if (modal)   modal.classList.remove('open');
+    if (overlay) overlay.classList.remove('active');
     document.body.style.overflow = '';
 }
 
-function renderSteps() {
-    qsa('.step').forEach(s => {
-        const n = parseInt(s.dataset.step);
-        s.classList.toggle('active', n === checkoutStep);
-        s.classList.toggle('done',   n < checkoutStep);
-    });
-
-    // Connector lines
-    qsa('.step-connector').forEach((c, i) => {
-        c.classList.toggle('done', i + 1 < checkoutStep);
-    });
-}
-
-function renderStep(n) {
-    qsa('.form-step').forEach(s => s.classList.remove('active'));
-    const el = $('step' + n);
-    if (el) el.classList.add('active');
+function goStep(n) {
     checkoutStep = n;
-    renderSteps();
-
+    qsa('.form-step').forEach(s => s.classList.remove('active'));
+    qsa('.step').forEach(s => {
+        const sn = parseInt(s.dataset.step);
+        s.classList.toggle('active', sn === n);
+        s.classList.toggle('done', sn < n);
+    });
+    const stepEl = $('step' + n);
+    if (stepEl) stepEl.classList.add('active');
     if (n === 4) buildReview();
 }
 
-function goStep(n) { renderStep(n); }
-
-// Wire up close buttons
-document.addEventListener('DOMContentLoaded', () => {
+(function initCheckout() {
     const closeBtn = $('checkoutClose');
     const overlay  = $('checkoutOverlay');
     if (closeBtn) closeBtn.addEventListener('click', closeCheckout);
-    if (overlay)  overlay.addEventListener('click', e => { if (e.target === overlay) closeCheckout(); });
+    if (overlay)  overlay.addEventListener('click', closeCheckout);
 
-    // Step 1 → 2
-    const step1Next = $('step1Next');
-    if (step1Next) step1Next.addEventListener('click', () => {
-        const del = getDeliveryMethod();
-        toggleAddressSection(del);
-        goStep(2);
+    const s1n = $('step1Next'), s2p = $('step2Prev'), s2n = $('step2Next'),
+          s3p = $('step3Prev'), s3n = $('step3Next'), s4p = $('step4Prev'),
+          sub = $('submitOrder'), confClose = $('confirmClose');
+
+    if (s1n) s1n.addEventListener('click', () => goStep(2));
+    if (s2p) s2p.addEventListener('click', () => goStep(1));
+    if (s2n) s2n.addEventListener('click', validateStep2);
+    if (s3p) s3p.addEventListener('click', () => goStep(2));
+    if (s3n) s3n.addEventListener('click', () => goStep(4));
+    if (s4p) s4p.addEventListener('click', () => goStep(3));
+    if (sub) sub.addEventListener('click', submitOrder);
+    if (confClose) confClose.addEventListener('click', closeCheckout);
+
+    // Toggle address visibility
+    qsa('input[name="delivery"]').forEach(radio => {
+        radio.addEventListener('change', () => {
+            const addr = $('addressSection');
+            if (addr) addr.style.display = radio.value === 'courier' ? '' : 'none';
+        });
     });
+})();
 
-    // Step 2 ← →
-    const step2Prev = $('step2Prev');
-    const step2Next = $('step2Next');
-    if (step2Prev) step2Prev.addEventListener('click', () => goStep(1));
-    if (step2Next) step2Next.addEventListener('click', validateStep2);
-
-    // Step 3 ← →
-    const step3Prev = $('step3Prev');
-    const step3Next = $('step3Next');
-    if (step3Prev) step3Prev.addEventListener('click', () => goStep(2));
-    if (step3Next) step3Next.addEventListener('click', () => goStep(4));
-
-    // Step 4 ← Submit
-    const step4Prev  = $('step4Prev');
-    const submitBtn  = $('submitOrder');
-    if (step4Prev) step4Prev.addEventListener('click', () => goStep(3));
-    if (submitBtn) submitBtn.addEventListener('click', submitOrder);
-
-    // Confirm close
-    const confirmClose = $('confirmClose');
-    if (confirmClose) confirmClose.addEventListener('click', closeCheckout);
-
-    // Delivery change → toggle address
-    qsa('input[name="delivery"]').forEach(r => {
-        r.addEventListener('change', () => toggleAddressSection(r.value));
-    });
-});
-
-function toggleAddressSection(delivery) {
-    const section = $('addressSection');
-    if (!section) return;
-    section.style.display = delivery === 'pickup' ? 'none' : '';
-}
-
-/* ----------------------------------------------------------------
-   STEP 2 VALIDATION
-   ---------------------------------------------------------------- */
 function validateStep2() {
-    const delivery  = getDeliveryMethod();
-    const required  = ['firstName', 'lastName', 'phone', 'email'];
-    if (delivery === 'courier') required.push('street', 'city', 'postal');
-
+    const delivery = getDeliveryMethod();
     let valid = true;
 
-    required.forEach(f => {
-        const input = $(f);
-        const errEl = $('err-' + f);
-        if (!input) return;
-        const empty = !input.value.trim();
-        input.classList.toggle('invalid', empty);
-        if (errEl) errEl.classList.toggle('show', empty);
+    const required = ['firstName', 'lastName', 'phone', 'email'];
+    if (delivery === 'courier') required.push('street', 'city', 'postal');
+
+    required.forEach(id => {
+        const el  = $(id);
+        const err = $('err-' + id);
+        if (!el) return;
+        const empty = el.value.trim() === '';
+        el.classList.toggle('invalid', empty);
+        if (err) err.classList.toggle('show', empty);
         if (empty) valid = false;
     });
 
-    // Email format check
-    const emailEl  = $('email');
-    const emailErr = $('err-email');
-    if (emailEl && emailEl.value && !/\S+@\S+\.\S+/.test(emailEl.value)) {
-        emailEl.classList.add('invalid');
-        if (emailErr) { emailErr.textContent = 'Unesite validan e-mail'; emailErr.classList.add('show'); }
-        valid = false;
-    }
-
     if (valid) goStep(3);
-    else {
-        // Shake effect on first invalid input
-        const firstInvalid = document.querySelector('.invalid');
-        if (firstInvalid) {
-            firstInvalid.style.animation = 'none';
-            void firstInvalid.offsetWidth;
-            firstInvalid.style.animation = 'fieldShake 0.4s ease';
-        }
-    }
 }
 
-/* ----------------------------------------------------------------
-   BUILD REVIEW (STEP 4)
-   ---------------------------------------------------------------- */
 function buildReview() {
     const delivery  = getDeliveryMethod();
     const payment   = getPaymentMethod();
-    const deliveryLabels = { courier: 'Kurirska služba', pickup: 'Lično preuzimanje' };
-    const payLabels      = { cod: 'Pouzeće', transfer: 'Bankovna uplata', card: 'Kartica' };
-    const deliveryCost   = delivery === 'courier' ? 490 : 0;
-    const itemsTotal     = cart.reduce((s, i) => s + i.price * i.qty, 0);
+    const dlabels   = { courier: 'Kurirska služba', pickup: 'Lično preuzimanje' };
+    const plabels   = { cod: 'Pouzeće', transfer: 'Bankovna uplata', card: 'Kartica' };
+    const dcost     = delivery === 'courier' ? 490 : 0;
+    const itemTotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
 
-    // Summary items
-    const summaryItems = $('summaryItems');
-    if (summaryItems) {
-        summaryItems.innerHTML = cart.map(i => `
-            <div class="os-row">
-                <span>${i.name} (${i.size}) × ${i.qty}</span>
-                <span>${formatPrice(i.price * i.qty)}</span>
-            </div>`).join('');
-    }
+    const si = $('summaryItems');
+    if (si) si.innerHTML = cart.map(i =>
+        `<div class="os-row"><span>${i.name} (${i.size}) × ${i.qty}</span><span>${formatPrice(i.price * i.qty)}</span></div>`
+    ).join('');
 
-    const setText = (id, val) => { const el = $(id); if (el) el.textContent = val; };
-
-    setText('summaryDelivery', deliveryCost === 0 ? 'Besplatno' : formatPrice(deliveryCost));
-    setText('summaryTotal',    formatPrice(itemsTotal + deliveryCost));
+    const set = (id, v) => { const el=$(id); if(el) el.textContent=v; };
+    set('summaryDelivery', dcost ? formatPrice(dcost) : 'Besplatno');
+    set('summaryTotal', formatPrice(itemTotal + dcost));
 
     const addr = delivery === 'courier'
         ? `${val('street')}, ${val('postal')} ${val('city')}`
         : 'Lično preuzimanje — Kukujevci';
 
-    setText('revName',  `${val('firstName')} ${val('lastName')}`);
-    setText('revPhone', val('phone'));
-    setText('revAddr',  addr);
-    setText('revDel',   deliveryLabels[delivery] + (deliveryCost ? ` (${formatPrice(deliveryCost)})` : ' (besplatno)'));
-    setText('revPay',   payLabels[payment]);
+    set('revName',  `${val('firstName')} ${val('lastName')}`);
+    set('revPhone', val('phone'));
+    set('revAddr',  addr);
+    set('revDel',   dlabels[delivery] + (dcost ? ` (${formatPrice(dcost)})` : ' (besplatno)'));
+    set('revPay',   plabels[payment]);
 }
 
-function val(id) {
-    const el = $(id);
-    return el ? el.value.trim() : '';
-}
+function val(id) { const el=$(id); return el ? el.value.trim() : ''; }
 
-/* ----------------------------------------------------------------
-   SUBMIT ORDER
-   ---------------------------------------------------------------- */
 function submitOrder() {
-    // Hide steps & form
     const stepsEl = $('stepsEl');
     if (stepsEl) stepsEl.style.display = 'none';
     qsa('.form-step').forEach(s => s.classList.remove('active'));
-
-    // Show confirmation
     const confirmEl = $('orderConfirm');
     if (confirmEl) confirmEl.classList.add('show');
-
-    // Generate order number
     const num = 'CR-' + Date.now().toString().slice(-6);
     const numEl = $('confirmNum');
     if (numEl) numEl.textContent = 'Broj porudžbine: #' + num;
-
-    // Clear cart
     cart = [];
     saveCart();
     renderCart();
@@ -703,70 +582,41 @@ function submitOrder() {
     const prevBtn     = $('lightboxPrev');
     const nextBtn     = $('lightboxNext');
     const counter     = $('lightboxCounter');
-
     if (!lightbox) return;
 
-    // Collect gallery items
     qsa('.gallery-item').forEach((item, i) => {
         const img = item.querySelector('img');
         if (img) galleryImages.push({ src: img.src, alt: img.alt });
-
-        item.addEventListener('click', () => {
-            lightboxIndex = i;
-            showLightbox();
-        });
+        item.addEventListener('click', () => { lightboxIndex = i; showLightbox(); });
     });
 
     function showLightbox() {
         const data = galleryImages[lightboxIndex];
         if (!data) return;
-
         lightboxImg.style.opacity = '0';
-        lightboxImg.style.transform = 'scale(0.95)';
-
         setTimeout(() => {
             lightboxImg.src = data.src;
             lightboxImg.alt = data.alt;
             lightboxImg.style.opacity = '1';
-            lightboxImg.style.transform = 'scale(1)';
-            lightboxImg.style.transition = 'opacity 0.35s, transform 0.35s';
+            lightboxImg.style.transition = 'opacity 0.3s';
         }, 200);
-
         if (counter) counter.textContent = (lightboxIndex + 1) + ' / ' + galleryImages.length;
-
         lightbox.classList.add('open');
         document.body.style.overflow = 'hidden';
     }
-
-    function closeLightbox() {
-        lightbox.classList.remove('open');
-        document.body.style.overflow = '';
-    }
-
-    function prevImage() {
-        lightboxIndex = (lightboxIndex - 1 + galleryImages.length) % galleryImages.length;
-        showLightbox();
-    }
-
-    function nextImage() {
-        lightboxIndex = (lightboxIndex + 1) % galleryImages.length;
-        showLightbox();
-    }
+    function closeLightbox() { lightbox.classList.remove('open'); document.body.style.overflow = ''; }
+    function prevImage() { lightboxIndex = (lightboxIndex - 1 + galleryImages.length) % galleryImages.length; showLightbox(); }
+    function nextImage() { lightboxIndex = (lightboxIndex + 1) % galleryImages.length; showLightbox(); }
 
     if (closeBtn) closeBtn.addEventListener('click', closeLightbox);
     if (prevBtn)  prevBtn.addEventListener('click', prevImage);
     if (nextBtn)  nextBtn.addEventListener('click', nextImage);
-
-    lightbox.addEventListener('click', e => {
-        if (e.target === lightbox) closeLightbox();
-    });
-
-    // Keyboard
+    lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
     document.addEventListener('keydown', e => {
         if (!lightbox.classList.contains('open')) return;
-        if (e.key === 'Escape')      closeLightbox();
-        if (e.key === 'ArrowLeft')   prevImage();
-        if (e.key === 'ArrowRight')  nextImage();
+        if (e.key === 'Escape')     closeLightbox();
+        if (e.key === 'ArrowLeft')  prevImage();
+        if (e.key === 'ArrowRight') nextImage();
     });
 })();
 
@@ -777,71 +627,30 @@ function showToast(message) {
     const toast = $('toast');
     const msg   = $('toastMsg');
     if (!toast || !msg) return;
-
     msg.textContent = message;
     toast.classList.add('show');
-
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => toast.classList.remove('show'), 3000);
 }
 
 /* ----------------------------------------------------------------
-   PRODUCT CARD TILT EFFECT
+   PRODUCT FILTER (proizvodi.html)
    ---------------------------------------------------------------- */
-(function initTilt() {
-    function applyTilt(card) {
-        card.addEventListener('mousemove', e => {
-            const rect   = card.getBoundingClientRect();
-            const x      = e.clientX - rect.left;
-            const y      = e.clientY - rect.top;
-            const cx     = rect.width  / 2;
-            const cy     = rect.height / 2;
-            const rotX   = ((y - cy) / cy) * -4;
-            const rotY   = ((x - cx) / cx) *  4;
-            card.style.transform = `translateY(-10px) rotateX(${rotX}deg) rotateY(${rotY}deg)`;
-            card.style.transition = 'transform 0.1s ease';
-        });
-
-        card.addEventListener('mouseleave', () => {
-            card.style.transform = '';
-            card.style.transition = 'all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
-        });
-    }
-
-    // Use MutationObserver to catch cards added by renderProducts
-    const observer = new MutationObserver(() => {
-        qsa('.product-card').forEach(card => {
-            if (!card.dataset.tilt) {
-                card.dataset.tilt = '1';
-                applyTilt(card);
-            }
+(function initFilter() {
+    qsa('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            qsa('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const filter = btn.dataset.filter;
+            renderProducts('productsGrid', filter === 'all' ? null : p => p.id.includes(filter) || p.name.toLowerCase().includes(filter));
         });
     });
-
-    const grid = $('productsGrid');
-    if (grid) observer.observe(grid, { childList: true });
 })();
 
 /* ----------------------------------------------------------------
-   CSS ANIMATION INJECTION (field shake)
+   INIT
    ---------------------------------------------------------------- */
-(function injectKeyframes() {
-    const style = document.createElement('style');
-    style.textContent = `
-        @keyframes fieldShake {
-            0%, 100% { transform: translateX(0); }
-            20%       { transform: translateX(-6px); }
-            40%       { transform: translateX(6px); }
-            60%       { transform: translateX(-4px); }
-            80%       { transform: translateX(4px); }
-        }
-    `;
-    document.head.appendChild(style);
-})();
-
-/* ----------------------------------------------------------------
-   CONSOLE EASTER EGG
-   ---------------------------------------------------------------- */
-console.log('%cČičina Rakija 🥂', 'font-size:2.5rem;font-weight:700;color:#c4892a;text-shadow:2px 2px 4px rgba(0,0,0,0.5);');
-console.log('%cDomaća rakija iz srca Srema — Kukujevci', 'font-size:1rem;color:#ede5d2;');
-console.log('%cWebsite crafted with ❤️ and rakija', 'font-size:0.85rem;color:#8a7050;font-style:italic;');
+document.addEventListener('DOMContentLoaded', () => {
+    if ($('productsGrid')) renderProducts('productsGrid');
+    if ($('productsGridHome')) renderProducts('productsGridHome', null);
+});

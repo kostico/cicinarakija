@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kontakt – Čičina Rakija | Prodaja Rakije Sremska Mitrovica, Šid, Kukujevci</title>
+    <meta name="description" content="Kontaktirajte Čičinu rakiju – naručite domaću rakiju iz Kukujevaca. Dostava u Sremsku Mitrovicu, Šid, Rumu i celu Srbiju. Telefon, email, WhatsApp. Lično preuzimanje besplatno.">
+    <meta name="keywords" content="kontakt čičina rakija, narudžba rakije, rakija Sremska Mitrovica kontakt, rakija Šid naručiti, dostava rakije Srbija, lično preuzimanje Kukujevci, čičina rakija telefon">
+    <link rel="canonical" href="https://www.cicinarakija.rs/kontakt.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Oswald:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+    .kontakt-page { padding: 4rem 0 7rem; background: var(--dark); }
+    .kontakt-grid {
+        display: grid;
+        grid-template-columns: 1fr 1.3fr;
+        gap: 4rem;
+        align-items: start;
+    }
+    @media (max-width: 860px) { .kontakt-grid { grid-template-columns: 1fr; } }
+
+    .kontakt-form-wrap {
+        background: var(--brown);
+        border: 1px solid rgba(196,137,42,0.18);
+        border-radius: 4px;
+        padding: 2.5rem;
+    }
+    .kontakt-form-wrap h3 {
+        font-family: var(--font-head);
+        font-size: 1.1rem;
+        letter-spacing: 0.15em;
+        color: var(--gold-lt);
+        margin-bottom: 0.5rem;
+    }
+    .kontakt-form-wrap .subtitle {
+        font-size: 0.88rem;
+        color: var(--muted-lt);
+        margin-bottom: 2rem;
+    }
+
+    .form-success {
+        display: none;
+        text-align: center;
+        padding: 2rem 0;
+    }
+    .form-success.show { display: block; }
+    .form-success i { font-size: 3rem; color: var(--gold); margin-bottom: 1rem; display: block; }
+    .form-success h4 {
+        font-family: var(--font-head);
+        font-size: 1.5rem;
+        letter-spacing: 0.15em;
+        color: var(--gold-lt);
+        margin-bottom: 0.5rem;
+    }
+    .form-success p { font-size: 0.95rem; color: var(--muted-lt); }
+
+    .delivery-area {
+        margin-top: 2rem;
+        padding: 1.5rem;
+        background: var(--brown);
+        border: 1px solid rgba(196,137,42,0.12);
+        border-radius: 4px;
+    }
+    .delivery-area h4 {
+        font-family: var(--font-head);
+        font-size: 0.9rem;
+        letter-spacing: 0.12em;
+        color: var(--gold);
+        margin-bottom: 1rem;
+    }
+    .delivery-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+    .dtag {
+        padding: 0.35rem 0.9rem;
+        background: var(--brown-mid);
+        border: 1px solid rgba(196,137,42,0.2);
+        border-radius: 40px;
+        font-size: 0.78rem;
+        color: var(--muted-lt);
+        letter-spacing: 0.08em;
+    }
+    </style>
+</head>
+<body>
+
+<!-- AGE GATE -->
+<div class="age-gate" id="ageGate">
+    <div class="age-box">
+        <div class="age-icon"><i class="fas fa-wine-bottle"></i></div>
+        <h2 class="age-title">ČIČINA RAKIJA</h2>
+        <p class="age-location">Kukujevci · Srem · Srbija</p>
+        <div class="age-divider"></div>
+        <p class="age-question">Da li imate 18 ili više godina?</p>
+        <div class="age-btns">
+            <button class="age-btn age-yes" id="ageYes">Da, imam</button>
+            <button class="age-btn age-no"  id="ageNo">Ne</button>
+        </div>
+        <p class="age-disclaimer">Molimo konzumirajte alkohol odgovorno.<br>Prodaja maloletnicima je strogo zabranjena.</p>
+    </div>
+</div>
+
+<!-- NAVIGATION -->
+<nav class="navbar scrolled" id="navbar">
+    <div class="nav-container">
+        <a href="index.html" class="nav-brand">
+            <span class="brand-icon"><i class="fas fa-wine-bottle"></i></span>
+            <span class="brand-text">ČIČINA RAKIJA</span>
+        </a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html"     class="nav-link">Početna</a></li>
+            <li><a href="o-nama.html"    class="nav-link">O nama</a></li>
+            <li><a href="proizvodi.html" class="nav-link">Proizvodi</a></li>
+            <li><a href="galerija.html"  class="nav-link">Galerija</a></li>
+            <li><a href="kontakt.html"   class="nav-link active">Kontakt</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button class="cart-btn" id="cartToggle" aria-label="Korpa">
+                <i class="fas fa-shopping-bag"></i>
+                <span class="cart-label">Korpa</span>
+                <span class="cart-count" id="cartCount">0</span>
+            </button>
+            <button class="hamburger" id="hamburger" aria-label="Meni">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </div>
+    <div class="nav-progress" id="navProgress"></div>
+</nav>
+
+<!-- INNER HERO -->
+<section class="inner-hero">
+    <div class="container">
+        <span class="sec-label reveal-hero" data-delay="0">Stupite u kontakt</span>
+        <h1 class="reveal-hero" data-delay="150">Kontaktirajte <em>nas</em></h1>
+        <p class="reveal-hero" data-delay="280">Naručite domaću rakiju – dostava u Sremsku Mitrovicu, Šid, Rumu i celu Srbiju</p>
+        <nav class="breadcrumb reveal-hero" data-delay="400" aria-label="Breadcrumb">
+            <a href="index.html">Početna</a>
+            <i class="fas fa-chevron-right"></i>
+            <span>Kontakt</span>
+        </nav>
+    </div>
+</section>
+
+<!-- CONTACT PAGE -->
+<section class="kontakt-page">
+    <div class="container">
+        <div class="kontakt-grid">
+
+            <!-- LEFT: Info cards + mapa -->
+            <div>
+                <div class="contact-card reveal" data-dir="left" data-delay="0">
+                    <div class="cc-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <div>
+                        <h4>Lokacija</h4>
+                        <p>Srpskih Vladara 63A<br>Kukujevci, Srem, Srbija</p>
+                    </div>
+                </div>
+                <div class="contact-card reveal" data-dir="left" data-delay="80">
+                    <div class="cc-icon"><i class="fas fa-phone"></i></div>
+                    <div>
+                        <h4>Telefon / Viber / WhatsApp</h4>
+                        <!-- Zamenite sa pravim brojem -->
+                        <p><a href="tel:+381XXXXXXXXX">+381 XX XXX XXXX</a></p>
+                    </div>
+                </div>
+                <div class="contact-card reveal" data-dir="left" data-delay="160">
+                    <div class="cc-icon"><i class="fas fa-envelope"></i></div>
+                    <div>
+                        <h4>Email</h4>
+                        <p><a href="mailto:info@cicinarakija.rs">info@cicinarakija.rs</a></p>
+                    </div>
+                </div>
+                <div class="contact-card reveal" data-dir="left" data-delay="240">
+                    <div class="cc-icon"><i class="fas fa-clock"></i></div>
+                    <div>
+                        <h4>Radno vreme</h4>
+                        <p>Ponedeljak – Subota: 09:00 – 18:00<br>Nedeljom: po dogovoru</p>
+                    </div>
+                </div>
+
+                <div class="socials reveal" data-delay="320">
+                    <a href="#" class="soc-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="soc-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://wa.me/381XXXXXXXXX" class="soc-link" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#" class="soc-link" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                </div>
+
+                <!-- Delivery area tags -->
+                <div class="delivery-area reveal" data-delay="400">
+                    <h4><i class="fas fa-truck" style="margin-right:0.5rem;"></i>Dostavljamo u</h4>
+                    <div class="delivery-tags">
+                        <span class="dtag">Sremska Mitrovica</span>
+                        <span class="dtag">Šid</span>
+                        <span class="dtag">Ruma</span>
+                        <span class="dtag">Morović</span>
+                        <span class="dtag">Bingula</span>
+                        <span class="dtag">Novi Sad</span>
+                        <span class="dtag">Beograd</span>
+                        <span class="dtag">Kukujevci</span>
+                        <span class="dtag">Jamena</span>
+                        <span class="dtag">Bosut</span>
+                        <span class="dtag">Čalma</span>
+                        <span class="dtag">I cela Srbija</span>
+                    </div>
+                </div>
+
+                <!-- MAPA -->
+                <div class="map-wrap reveal" data-delay="480" style="margin-top:2rem;">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2825.6256437384377!2d19.716957315674698!3d44.96238897909864!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x475cb4c3c7d8a5b9%3A0x400a14514ea8820!2sKukujevci!5e0!3m2!1ssr!2srs!4v1234567890123!5m2!1ssr!2srs"
+                        allowfullscreen
+                        loading="lazy"
+                        title="Čičina Rakija lokacija – Kukujevci, Srem"
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+
+            <!-- RIGHT: Forma -->
+            <div class="kontakt-form-wrap reveal" data-dir="right">
+                <h3>Pošaljite upit</h3>
+                <p class="subtitle">Pišite nam za narudžbinu, pitanja ili posebne porudžbine</p>
+
+                <div id="contactFormEl">
+                    <div class="form-group">
+                        <label for="cName">Ime i prezime <span class="req">*</span></label>
+                        <input type="text" id="cName" placeholder="Vaše ime i prezime" autocomplete="name">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="cPhone">Telefon <span class="req">*</span></label>
+                            <input type="tel" id="cPhone" placeholder="+381 60 000 0000" autocomplete="tel">
+                        </div>
+                        <div class="form-group">
+                            <label for="cEmail">Email</label>
+                            <input type="email" id="cEmail" placeholder="vas@email.rs" autocomplete="email">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="cCity">Grad / Mesto</label>
+                        <input type="text" id="cCity" placeholder="Npr. Sremska Mitrovica, Šid..." autocomplete="address-level2">
+                    </div>
+                    <div class="form-group">
+                        <label for="cSubject">Tema</label>
+                        <select id="cSubject" style="width:100%;padding:0.8rem 1rem;background:var(--brown-deep);border:1px solid rgba(196,137,42,0.15);border-radius:2px;color:var(--cream);font-size:1rem;outline:none;cursor:pointer;">
+                            <option value="">Izaberite temu...</option>
+                            <option value="narudzba">Narudžbina rakije</option>
+                            <option value="cena">Upit o cenama</option>
+                            <option value="dostava">Pitanje o dostavi</option>
+                            <option value="preuzimanje">Lično preuzimanje</option>
+                            <option value="ostalo">Ostalo</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="cMsg">Poruka <span class="req">*</span></label>
+                        <textarea id="cMsg" rows="5" placeholder="Opišite šta vas zanima – vrsta rakije, količina, mesto dostave..."></textarea>
+                    </div>
+                    <button class="btn-form-submit" id="contactSubmit" type="button">
+                        <i class="fas fa-paper-plane"></i> Pošaljite upit
+                    </button>
+                    <p style="font-size:0.78rem;color:var(--muted);margin-top:1rem;text-align:center;">Odgovaramo u roku od 24h · Viber i WhatsApp dostupni</p>
+                </div>
+
+                <div class="form-success" id="formSuccess">
+                    <i class="fas fa-check-circle"></i>
+                    <h4>Upit je poslat!</h4>
+                    <p>Hvala što ste nas kontaktirali.<br>Javićemo vam se što pre, najkasnije u roku od 24h.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h3>ČIČINA RAKIJA</h3>
+                <p>Domaća rakija iz srca Srema<br>Kukujevci, Srpskih Vladara 63A</p>
+                <p style="margin-top:0.4rem;font-size:0.82rem;color:var(--muted);">Prodaja: Sremska Mitrovica · Šid · Ruma · Srbija</p>
+                <div class="socials" style="margin-top:1.2rem;">
+                    <a href="#" class="soc-link"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="soc-link"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="soc-link"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-nav">
+                <h4>Stranice</h4>
+                <ul>
+                    <li><a href="index.html">Početna</a></li>
+                    <li><a href="o-nama.html">O nama</a></li>
+                    <li><a href="proizvodi.html">Proizvodi</a></li>
+                    <li><a href="galerija.html">Galerija</a></li>
+                    <li><a href="kontakt.html">Kontakt</a></li>
+                </ul>
+            </div>
+            <div class="footer-products">
+                <h4>Rakije</h4>
+                <ul>
+                    <li><a href="proizvodi.html">Šljivovica</a></li>
+                    <li><a href="proizvodi.html">Lozovača</a></li>
+                    <li><a href="proizvodi.html">Travarica</a></li>
+                    <li><a href="proizvodi.html">Palinkovac</a></li>
+                    <li><a href="proizvodi.html">Prepečenica</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 D.O.O. Čičina Rakija, Kukujevci. Sva prava zadržana.</p>
+            <p>Konzumiranje alkohola može štetiti vašem zdravlju. Prodaja maloletnim licima je zabranjena.</p>
+        </div>
+    </div>
+</footer>
+
+<!-- CART -->
+<div class="overlay" id="cartOverlay"></div>
+<aside class="cart-sidebar" id="cartSidebar">
+    <div class="cart-head"><h3>VAŠA KORPA</h3><button class="icon-btn" id="cartClose"><i class="fas fa-times"></i></button></div>
+    <div class="cart-items" id="cartItemsEl"></div>
+    <div class="cart-foot">
+        <div class="cart-total-row"><span>Ukupno</span><strong id="cartTotalEl">0 RSD</strong></div>
+        <p class="cart-note"><i class="fas fa-info-circle"></i> Dostava se obračunava pri porudžbini</p>
+        <button class="btn-checkout" id="goCheckout" disabled>Nastavi na porudžbinu <i class="fas fa-arrow-right"></i></button>
+    </div>
+</aside>
+
+<div class="toast" id="toast"><i class="fas fa-check-circle"></i><span id="toastMsg"></span></div>
+<a href="https://wa.me/381XXXXXXXXX" class="whatsapp-float" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+
+<script src="script.js"></script>
+<script>
+// Kontakt forma submit
+document.addEventListener('DOMContentLoaded', () => {
+    const btn = document.getElementById('contactSubmit');
+    if (!btn) return;
+    btn.addEventListener('click', () => {
+        const name = document.getElementById('cName').value.trim();
+        const phone = document.getElementById('cPhone').value.trim();
+        const msg = document.getElementById('cMsg').value.trim();
+        if (!name || !phone || !msg) {
+            showToast('Popunite obavezna polja (ime, telefon, poruka)');
+            return;
+        }
+        // Ovde dodajte pravu logiku slanja (email API, formspree, itd.)
+        document.getElementById('contactFormEl').style.display = 'none';
+        document.getElementById('formSuccess').classList.add('show');
+    });
+});
+</script>
+</body>
+</html>

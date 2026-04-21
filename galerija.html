@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galerija – Čičina Rakija | Destilerija Kukujevci, Srem</title>
+    <meta name="description" content="Pogledajte galeriju Čičine rakije – naša destilerija u Kukujevcima, bakarni kotao, voćnjaci Srema i naši proizvodi. Domaća rakija iz srca Srema.">
+    <meta name="keywords" content="galerija rakija, destilerija Kukujevci slike, bakarni kotao destilacija, voćnjaci Srem, čičina rakija slike, domaća rakija Srbija">
+    <link rel="canonical" href="https://www.cicinarakija.rs/galerija.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Oswald:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+    .gallery-page { padding: 4rem 0 7rem; background: var(--dark-mid); }
+
+    /* Larger gallery grid */
+    .gallery-page .gallery-full {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
+        padding: 0;
+        margin-top: 0;
+    }
+    @media (max-width: 700px) { .gallery-page .gallery-full { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 480px) { .gallery-page .gallery-full { grid-template-columns: 1fr; } }
+
+    /* Placeholder tiles for missing images */
+    .gallery-placeholder {
+        aspect-ratio: 4/3;
+        background: var(--brown);
+        border: 1px dashed rgba(196,137,42,0.2);
+        border-radius: 3px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.75rem;
+        cursor: default;
+    }
+    .gallery-placeholder i { font-size: 2.5rem; color: rgba(196,137,42,0.15); }
+    .gallery-placeholder span { font-size: 0.72rem; letter-spacing: 0.15em; color: var(--muted); }
+    </style>
+</head>
+<body>
+
+<!-- AGE GATE -->
+<div class="age-gate" id="ageGate">
+    <div class="age-box">
+        <div class="age-icon"><i class="fas fa-wine-bottle"></i></div>
+        <h2 class="age-title">ČIČINA RAKIJA</h2>
+        <p class="age-location">Kukujevci · Srem · Srbija</p>
+        <div class="age-divider"></div>
+        <p class="age-question">Da li imate 18 ili više godina?</p>
+        <div class="age-btns">
+            <button class="age-btn age-yes" id="ageYes">Da, imam</button>
+            <button class="age-btn age-no"  id="ageNo">Ne</button>
+        </div>
+        <p class="age-disclaimer">Molimo konzumirajte alkohol odgovorno.<br>Prodaja maloletnicima je strogo zabranjena.</p>
+    </div>
+</div>
+
+<!-- NAVIGATION -->
+<nav class="navbar scrolled" id="navbar">
+    <div class="nav-container">
+        <a href="index.html" class="nav-brand">
+            <span class="brand-icon"><i class="fas fa-wine-bottle"></i></span>
+            <span class="brand-text">ČIČINA RAKIJA</span>
+        </a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html"     class="nav-link">Početna</a></li>
+            <li><a href="o-nama.html"    class="nav-link">O nama</a></li>
+            <li><a href="proizvodi.html" class="nav-link">Proizvodi</a></li>
+            <li><a href="galerija.html"  class="nav-link active">Galerija</a></li>
+            <li><a href="kontakt.html"   class="nav-link">Kontakt</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button class="cart-btn" id="cartToggle" aria-label="Korpa">
+                <i class="fas fa-shopping-bag"></i>
+                <span class="cart-label">Korpa</span>
+                <span class="cart-count" id="cartCount">0</span>
+            </button>
+            <button class="hamburger" id="hamburger" aria-label="Meni">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </div>
+    <div class="nav-progress" id="navProgress"></div>
+</nav>
+
+<!-- INNER HERO -->
+<section class="inner-hero">
+    <div class="container">
+        <span class="sec-label reveal-hero" data-delay="0">Iza scene</span>
+        <h1 class="reveal-hero" data-delay="150">Naša <em>Galerija</em></h1>
+        <p class="reveal-hero" data-delay="280">Pogled u destileriju, voćnjake i proces pravljenja Čičine rakije</p>
+        <nav class="breadcrumb reveal-hero" data-delay="400" aria-label="Breadcrumb">
+            <a href="index.html">Početna</a>
+            <i class="fas fa-chevron-right"></i>
+            <span>Galerija</span>
+        </nav>
+    </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery-page">
+    <div class="container">
+        <div class="sec-header reveal">
+            <span class="sec-label">Fotografije</span>
+            <h2 class="sec-title">Destilerija & <em>Proizvodi</em></h2>
+            <div class="sec-rule"></div>
+            <p class="sec-sub">Kliknite na fotografiju za prikaz u punoj veličini</p>
+        </div>
+
+        <div class="gallery-full">
+
+            <!-- PROIZVODI – slike flaša -->
+            <div class="gallery-item reveal" data-delay="0">
+                <img src="lozovaca.png" alt="Čičina lozovača – domaća rakija od grožđa, Kukujevci Srem">
+                <div class="gallery-cap"><span>Čičina Lozovača</span></div>
+            </div>
+            <div class="gallery-item reveal" data-delay="60">
+                <img src="sljivovica.png" alt="Čičina šljivovica – domaća rakija od šljive, Sremska Mitrovica">
+                <div class="gallery-cap"><span>Čičina Šljivovica</span></div>
+            </div>
+
+            <!-- PLACEHOLDER za slike koje će biti dodate -->
+            <!-- Zamenite svaki placeholder sa gallery-item kada dodate pravu sliku -->
+
+            <div class="gallery-placeholder reveal" data-delay="120">
+                <i class="fas fa-image"></i>
+                <span>DESTILERIJA / KOTAO</span>
+            </div>
+            <div class="gallery-placeholder reveal" data-delay="180">
+                <i class="fas fa-image"></i>
+                <span>VOĆNJACI SREMA</span>
+            </div>
+            <div class="gallery-placeholder reveal" data-delay="240">
+                <i class="fas fa-image"></i>
+                <span>PROCES DESTILACIJE</span>
+            </div>
+            <div class="gallery-placeholder reveal" data-delay="300">
+                <i class="fas fa-image"></i>
+                <span>FLAŠE / PAKOVANJE</span>
+            </div>
+            <div class="gallery-placeholder reveal" data-delay="360">
+                <i class="fas fa-image"></i>
+                <span>BAKARNI KOTAO</span>
+            </div>
+            <div class="gallery-placeholder reveal" data-delay="420">
+                <i class="fas fa-image"></i>
+                <span>TRAVARICA</span>
+            </div>
+            <div class="gallery-placeholder reveal" data-delay="480">
+                <i class="fas fa-image"></i>
+                <span>PALINKOVAC</span>
+            </div>
+
+            <!--
+            UPUTSTVO ZA DODAVANJE SLIKA:
+            Zamenite svaki .gallery-placeholder div sa sledećim kodom:
+
+            <div class="gallery-item reveal" data-delay="XX">
+                <img src="URL_SLIKE_OVDE" alt="Opisni tekst za SEO">
+                <div class="gallery-cap"><span>Naziv slike</span></div>
+            </div>
+            -->
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section style="padding:5rem 0;background:var(--dark);text-align:center;">
+    <div class="container">
+        <div class="reveal">
+            <h2 class="sec-title" style="margin-bottom:1rem;">Naručite <em>Čičinu Rakiju</em></h2>
+            <div class="sec-rule" style="margin-bottom:2rem;"></div>
+            <a href="proizvodi.html" class="btn-primary">Pogledajte ponudu <i class="fas fa-arrow-right"></i></a>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h3>ČIČINA RAKIJA</h3>
+                <p>Domaća rakija iz srca Srema<br>Kukujevci, Srpskih Vladara 63A</p>
+                <div class="socials" style="margin-top:1.2rem;">
+                    <a href="#" class="soc-link"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="soc-link"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="soc-link"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-nav">
+                <h4>Stranice</h4>
+                <ul>
+                    <li><a href="index.html">Početna</a></li>
+                    <li><a href="o-nama.html">O nama</a></li>
+                    <li><a href="proizvodi.html">Proizvodi</a></li>
+                    <li><a href="galerija.html">Galerija</a></li>
+                    <li><a href="kontakt.html">Kontakt</a></li>
+                </ul>
+            </div>
+            <div class="footer-products">
+                <h4>Rakije</h4>
+                <ul>
+                    <li><a href="proizvodi.html">Šljivovica</a></li>
+                    <li><a href="proizvodi.html">Lozovača</a></li>
+                    <li><a href="proizvodi.html">Travarica</a></li>
+                    <li><a href="proizvodi.html">Palinkovac</a></li>
+                    <li><a href="proizvodi.html">Prepečenica</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 D.O.O. Čičina Rakija, Kukujevci. Sva prava zadržana.</p>
+            <p>Konzumiranje alkohola može štetiti vašem zdravlju. Prodaja maloletnim licima je zabranjena.</p>
+        </div>
+    </div>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+    <button class="icon-btn lightbox-close" id="lightboxClose"><i class="fas fa-times"></i></button>
+    <div class="lightbox-nav lightbox-prev" id="lightboxPrev"><i class="fas fa-chevron-left"></i></div>
+    <img class="lightbox-img" id="lightboxImg" src="" alt="">
+    <div class="lightbox-nav lightbox-next" id="lightboxNext"><i class="fas fa-chevron-right"></i></div>
+    <div class="lightbox-counter" id="lightboxCounter"></div>
+</div>
+
+<!-- CART -->
+<div class="overlay" id="cartOverlay"></div>
+<aside class="cart-sidebar" id="cartSidebar">
+    <div class="cart-head"><h3>VAŠA KORPA</h3><button class="icon-btn" id="cartClose"><i class="fas fa-times"></i></button></div>
+    <div class="cart-items" id="cartItemsEl"></div>
+    <div class="cart-foot">
+        <div class="cart-total-row"><span>Ukupno</span><strong id="cartTotalEl">0 RSD</strong></div>
+        <p class="cart-note"><i class="fas fa-info-circle"></i> Dostava se obračunava pri porudžbini</p>
+        <button class="btn-checkout" id="goCheckout" disabled>Nastavi na porudžbinu <i class="fas fa-arrow-right"></i></button>
+    </div>
+</aside>
+
+<div class="toast" id="toast"><i class="fas fa-check-circle"></i><span id="toastMsg"></span></div>
+<a href="https://wa.me/381XXXXXXXXX" class="whatsapp-float" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+
+<script src="script.js"></script>
+</body>
+</html>
